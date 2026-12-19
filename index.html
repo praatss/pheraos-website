@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PheraOS — The student operating environment</title>
+<meta name="description" content="PheraOS is a calm, local-first study environment for Mac: plan your week, lock in with Phera Mode and review what you've learned. Currently in private beta.">
+<meta name="theme-color" content="#08091a">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="PheraOS home"><img src="assets/logo.svg" alt="" width="30" height="30">PheraOS</a>
+    <ul>
+      <li><a href="#preview">Preview</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#privacy">Privacy</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <span class="pill"><i aria-hidden="true"></i>Private beta</span>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap hero">
+    <span class="pill"><i aria-hidden="true"></i>The student operating environment</span>
+    <h1>Study, without <em>the noise.</em></h1>
+    <p class="lead">PheraOS is a calm study environment for Mac. Plan your week, lock in with Phera Mode and review what you've learned, all in one place, with your work kept on your own device.</p>
+    <div class="cta">
+      <a class="btn primary" href="#preview">Try the preview</a>
+      <a class="btn ghost" href="#features">See what's inside</a>
+    </div>
+    <p class="status">PheraOS is in a private beta and isn't available to download yet.</p>
+  </div>
+
+  <!-- Interactive preview: a small, working imitation of PheraOS, drawn in HTML and CSS. -->
+  <div class="wrap stage" id="preview">
+    <div class="mac" role="region" aria-label="Interactive preview of PheraOS">
+      <div class="titlebar" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="app">
+        <nav class="side" role="tablist" aria-label="Preview pages" aria-orientation="vertical">
+          <button role="tab" id="t-home" aria-controls="v-home" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg><span>Home</span></button>
+          <button role="tab" id="t-focus" aria-controls="v-focus" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span>Phera Mode</span></button>
+          <hr>
+          <button role="tab" id="t-plan" aria-controls="v-plan" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>Planner</span></button>
+          <button role="tab" id="t-study" aria-controls="v-study" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6c3-1 6-1 8 1 2-2 5-2 8-1v12c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 7v12"/></svg><span>Study</span></button>
+          <button role="tab" id="t-desk" aria-controls="v-desk" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 7h6M9 12h1M14 12h1M9 16h1M14 16h1"/></svg><span>Desk</span></button>
+        </nav>
+
+        <!-- Home -->
+        <div class="view" role="tabpanel" id="v-home" aria-labelledby="t-home">
+          <div class="card hero-card">
+            <div>
+              <div class="date" id="p-date">Today</div>
+              <h3 id="p-greet">Good evening</h3>
+              <div class="small" id="p-summary">3 tasks today · 1 focus session planned</div>
+              <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+                <button class="mini-btn go" type="button" data-go="focus">Start focus</button>
+                <button class="mini-btn" type="button" data-go="plan">Plan tomorrow</button>
+              </div>
+            </div>
+            <div class="card lvl" style="background:rgba(255,255,255,.08)">
+              <div style="display:flex;justify-content:space-between;align-items:baseline"><b id="p-level">Level 1</b><span class="small">Initiate</span></div>
+              <div class="bar" role="progressbar" aria-label="Experience" aria-valuemin="0" aria-valuemax="100" aria-valuenow="10" id="p-bar"><i></i></div>
+              <div class="small" style="margin-top:6px" id="p-exp">10 / 100 EXP</div>
+            </div>
+          </div>
+          <div class="grid">
+            <div class="card">
+              <div class="k">Today's tasks</div>
+              <ul class="tasks">
+                <li><label><input type="checkbox"><span>Chemistry: finish practice set 4</span></label></li>
+                <li><label><input type="checkbox"><span>Read English novel, chapter 7</span></label></li>
+                <li><label><input type="checkbox"><span>Maths: review integration notes</span></label></li>
+              </ul>
+            </div>
+            <div class="card">
+              <div class="k">Study</div>
+              <div style="font:600 40px var(--sans);margin-top:6px" id="p-due">12</div>
+              <div class="small">cards due today</div>
+              <div style="margin-top:12px"><button class="mini-btn" type="button" data-go="study">Open Study</button></div>
+            </div>
+          </div>
+          <div class="grid three">
+            <div class="card"><div class="k">Up next</div><div style="font-weight:600;margin-top:8px">Chemistry assessment</div><div class="small">Due Friday, 9:00 am</div></div>
+            <div class="card"><div class="k">Streak</div><div style="font:600 28px var(--sans);margin-top:4px">4 days</div><div class="small">Keep it going today</div></div>
+            <div class="card"><div class="k">Lock In</div><div style="font:600 28px var(--sans);margin-top:4px">1 h 15 min</div><div class="small">focused this week</div></div>
+          </div>
+        </div>
+
+        <!-- Phera Mode -->
+        <div class="view" role="tabpanel" id="v-focus" aria-labelledby="t-focus" hidden>
+          <div class="focus">
+            <div class="k">Phera Mode</div>
+            <label class="sr" for="p-goal">Focus goal</label>
+            <input class="goal" id="p-goal" placeholder="What's the one goal for this session?" maxlength="60">
+            <div class="seg" role="group" aria-label="Session length">
+              <button type="button" aria-pressed="true" data-min="25">25 min</button>
+              <button type="button" aria-pressed="false" data-min="50">50 min</button>
+              <button type="button" aria-pressed="false" data-min="90">90 min</button>
+            </div>
+            <div class="ring">
+              <svg width="230" height="230" viewBox="0 0 230 230" aria-hidden="true">
+                <defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#7cc4ff"/><stop offset="1" stop-color="#c3a6ff"/></linearGradient></defs>
+                <circle cx="115" cy="115" r="100" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="10"/>
+                <circle id="p-arc" cx="115" cy="115" r="100" fill="none" stroke="url(#g)" stroke-width="10" stroke-linecap="round" stroke-dasharray="628.3" stroke-dashoffset="0"/>
+              </svg>
+              <div class="t" id="p-time">25:00</div>
+            </div>
+            <div style="display:flex;gap:8px">
+              <button class="mini-btn go" type="button" id="p-start">Start session</button>
+              <button class="mini-btn" type="button" id="p-reset">Reset</button>
+            </div>
+            <div class="small">In this preview, one second counts as one minute.</div>
+          </div>
+        </div>
+
+        <!-- Planner -->
+        <div class="view" role="tabpanel" id="v-plan" aria-labelledby="t-plan" hidden>
+          <div class="k">This week</div>
+          <div class="week">
+            <div class="day"><h4>Mon</h4><div class="blk c1"><b>Chemistry</b>4:00 – 5:00 pm</div><div class="blk c3"><b>Flashcards</b>15 min</div></div>
+            <div class="day"><h4>Tue</h4><div class="blk c2"><b>English essay</b>Draft intro</div><div class="blk c4"><b>Maths test</b>Period 3</div></div>
+            <div class="day"><h4>Wed</h4><div class="blk c1"><b>Physics</b>Past paper</div></div>
+            <div class="day"><h4>Thu</h4><div class="blk c2"><b>History</b>Source analysis</div><div class="blk c3"><b>Flashcards</b>15 min</div></div>
+            <div class="day"><h4>Fri</h4><div class="blk c4"><b>Chem assessment</b>Due 9 am</div></div>
+          </div>
+        </div>
+
+        <!-- Study -->
+        <div class="view" role="tabpanel" id="v-study" aria-labelledby="t-study" hidden>
+          <div class="k">Study · Chemistry</div>
+          <div class="flash card" id="p-card" role="button" tabindex="0" aria-label="Flashcard. Press to flip.">
+            <div class="in">
+              <div class="face front" id="p-q">What is Avogadro's constant?</div>
+              <div class="face back" id="p-a">6.022 × 10²³ particles per mole</div>
+            </div>
+          </div>
+          <div class="study-actions">
+            <button class="mini-btn" type="button" data-rate="again">Again</button>
+            <button class="mini-btn go" type="button" data-rate="good">Good</button>
+          </div>
+          <p class="small" style="text-align:center">Click the card (or press Space) to see the answer.</p>
+        </div>
+
+        <!-- Desk -->
+        <div class="view" role="tabpanel" id="v-desk" aria-labelledby="t-desk" hidden>
+          <div class="k">Desk · Calculator</div>
+          <div class="calc">
+            <div class="screen"><div class="ex" id="c-ex" aria-live="polite"></div><div class="res" id="c-res">0</div></div>
+            <div class="keys" id="c-keys">
+              <button type="button" data-k="(">(</button><button type="button" data-k=")">)</button><button type="button" data-k="del" aria-label="Delete">DEL</button><button type="button" data-k="ac" aria-label="Clear all">AC</button>
+              <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" class="op" data-k="÷" aria-label="Divide">÷</button>
+              <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" class="op" data-k="×" aria-label="Multiply">×</button>
+              <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" class="op" data-k="−" aria-label="Minus">−</button>
+              <button type="button" data-k="0">0</button><button type="button" data-k=".">.</button><button type="button" class="eq" data-k="=" aria-label="Equals">=</button><button type="button" class="op" data-k="+" aria-label="Plus">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="toast" id="p-toast" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+    <p class="hint">↑ <b>It's interactive.</b> Tick a task, start a session, flip a card.</p>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="eyebrow">What's inside</div>
+      <h2>Everything a study day needs, <em>nothing it doesn't.</em></h2>
+      <p class="sub">One app for the whole day, from planning the week to the last flashcard at night.</p>
+      <div class="features">
+        <article class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Phera Mode</h3><p>One subject, one goal, a timer. Distractions stay out of the way while you work, and nothing locks your Mac.</p></article>
+        <article class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></div><h3>Planner</h3><p>Your week, your assessments and your study blocks in one calm view, so you always know what's next.</p></article>
+        <article class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6c3-1 6-1 8 1 2-2 5-2 8-1v12c-3-1-6-1-8 1-2-2-5-2-8-1z"/></svg></div><h3>Study</h3><p>Flashcards that come back when they're due, so revision goes to what you're about to forget.</p></article>
+        <article class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 7h6M9 12h6M9 16h6"/></svg></div><h3>Desk</h3><p>A scientific calculator with equation solving, unit conversion, a grade calculator and timers, built in.</p></article>
+        <article class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l2.2 5.3L20 9l-4.4 3.8L17 19l-5-3-5 3 1.4-6.2L4 9l5.8-.7z"/></svg></div><h3>Progress</h3><p>Earn EXP for finished sessions and tasks, keep a streak and watch your levels grow. Motivation without the guilt.</p></article>
+        <article class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M6 18l2-2M16 8l2-2"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Phera Intelligence</h3><p>Optional AI help for planning and studying. You choose the provider, including ones that run entirely on your Mac.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <div class="wrap">
+      <div class="privacy-band">
+        <div>
+          <div class="eyebrow">Local-first</div>
+          <h2>Your study life stays <em>yours.</em></h2>
+          <p class="sub">PheraOS keeps your notes, tasks and study history on your Mac. There's no account to make and no feed to scroll.</p>
+        </div>
+        <ul>
+          <li>Your data is stored on your own device.</li>
+          <li>AI is off until you turn it on, and uses only the provider you pick.</li>
+          <li>No ads, and no selling of your information.</li>
+          <li>This website uses no cookies, analytics or trackers.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="eyebrow">Questions</div>
+      <h2>Good to know</h2>
+      <div class="faq">
+        <details><summary>Can I download PheraOS now?</summary><p>Not yet. PheraOS is in a private beta with a small group of testers. We'll announce here when it's available.</p></details>
+        <details><summary>Which computers does it run on?</summary><p>PheraOS is made for Mac first. A Windows version is being tested in the private beta.</p></details>
+        <details><summary>How much will it cost?</summary><p>Pricing hasn't been announced. Nothing is for sale on this site.</p></details>
+        <details><summary>Does Phera Mode lock my computer?</summary><p>No. Phera Mode helps you stay on task, but it never locks your device, and you can always end a session.</p></details>
+        <details><summary>Do I need an internet connection?</summary><p>No. The core of PheraOS works offline. Optional features such as cloud AI providers need a connection.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap closing">
+    <h2>Make room for <em>deep work.</em></h2>
+    <p class="sub" style="margin:16px auto 0">PheraOS is coming to Mac. The preview above is the best way to get a feel for it today.</p>
+    <div class="cta"><a class="btn primary" href="#preview">Back to the preview</a></div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 PheraOS</span>
+    <nav aria-label="Footer">
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="accessibility.html">Accessibility</a>
+    </nav>
+  </div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>
