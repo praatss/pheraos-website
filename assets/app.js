@@ -7,7 +7,7 @@
   // Tabs (sidebar), with arrow-key support.
   const tabs = $$('.side [role=tab]');
   const show = (id) => {
-    tabs.forEach(t => { const on = t.id === 't-' + id; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; $('#' + t.getAttribute('aria-controls')).hidden = !on; });
+    tabs.forEach(t => { const on = t.id === 't-' + id; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; const v = $('#' + t.getAttribute('aria-controls')); if (on && v.hidden) { v.classList.remove('enter'); void v.offsetWidth; v.classList.add('enter'); } v.hidden = !on; });
   };
   tabs.forEach((t, i) => {
     t.addEventListener('click', () => show(t.id.slice(2)));
@@ -94,4 +94,27 @@
     else ex += k;
     exEl.textContent = ex;
   }));
+
+  // Page motion. Content is visible by default; these only run when motion is allowed.
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const nav = $('#nav');
+  const onScroll = () => nav && nav.classList.toggle('scrolled', scrollY > 24);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  const hero = $('#hero');
+  if (hero) setTimeout(() => hero.classList.add('ready'), 60);
+  const items = $$('[data-reveal]');
+  if (calm || !('IntersectionObserver' in window)) items.forEach(e => e.classList.add('in'));
+  else {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+    items.forEach(e => io.observe(e));
+  }
+  // The preview window settles from a slight tilt as it scrolls into place.
+  const frame = $('#frame');
+  if (frame && !calm) {
+    let raf = 0;
+    const tilt = () => { raf = 0; const r = frame.getBoundingClientRect(), vh = innerHeight;
+      const p = Math.min(1, Math.max(0, (vh - r.top) / (vh * .85)));
+      frame.style.transform = `perspective(1800px) rotateX(${(1 - p) * 9}deg) scale(${.94 + p * .06}) translateY(${(1 - p) * 40}px)`; };
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(tilt); }, { passive: true }); tilt();
+  }
 })();
