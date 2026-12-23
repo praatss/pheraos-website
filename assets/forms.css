@@ -1,0 +1,30 @@
+/* The support box and the beta tester box (built by forms.js). Nearly solid, so typing is easy on every theme. */
+.fm{--fm-bg:#fff;--fm-line:rgba(var(--ink-rgb),.55);width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);margin:auto;padding:0;border:0;border-radius:32px;background:var(--fm-bg);color:var(--ink);box-shadow:0 30px 80px -20px rgba(0,0,0,.45);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(var(--ink-rgb),.3) transparent}
+html[data-look="dark"] .fm{--fm-bg:#141724;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 30px 80px -20px rgba(0,0,0,.7)}
+.fm::backdrop{background:rgba(10,12,24,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+html:has(.fm[open]){overflow:hidden}
+.fm-body,.fm-done{padding:clamp(28px,6vw,44px)}
+.fm-body[hidden],.fm-done[hidden]{display:none}
+.fm h2{margin:0;padding-right:44px;font:400 clamp(25px,5vw,32px)/1.15 var(--serif);letter-spacing:-.014em;text-wrap:balance;outline:0}
+.fm-intro{margin:12px 0 26px;font-size:16px;line-height:1.55;color:var(--sub);text-wrap:pretty}
+.fm-x{position:absolute;top:18px;right:18px;width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:rgba(var(--ink-rgb),.07);color:var(--ink)}
+.fm-x:hover{background:rgba(var(--ink-rgb),.13)}
+.fm-x svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.fm form{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:18px 14px}
+.fm-wide{grid-column:1 / -1}
+.fm label{display:block;margin-bottom:7px;font:600 14.5px/1.3 var(--sans)}
+/* 16px keeps iPhones from zooming in when a box is tapped. */
+.fm input:not([type=checkbox]),.fm textarea{display:block;width:100%;min-height:48px;padding:11px 14px;border:1px solid var(--fm-line);border-radius:14px;background:transparent;color:var(--ink);font:400 16px/1.45 var(--sans)}
+.fm textarea{min-height:120px;resize:vertical}
+.fm input:focus-visible,.fm textarea:focus-visible{outline:2px solid var(--accent-text);outline-offset:1px;border-color:transparent}
+.fm input[type=number]{-moz-appearance:textfield;appearance:textfield}
+.fm input::-webkit-inner-spin-button,.fm input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.fm-small{margin:0;font-size:14px;line-height:1.55;color:var(--sub)}
+.fm-small a{color:var(--accent-text);text-underline-offset:3px}
+.fm-error{margin:0;padding:12px 14px;border-radius:14px;background:rgba(var(--ink-rgb),.06);color:var(--bad);font:500 15px/1.45 var(--sans)}
+.fm-error[hidden]{display:none}
+.fm .btn.lg{min-height:48px;padding:0 24px;font-size:16px}
+.fm-send{grid-column:1 / -1;justify-self:start}
+.fm-done p{margin:14px 0 26px;font-size:17px;line-height:1.6;color:var(--sub);overflow-wrap:anywhere}
+@media (max-width:480px){.fm form{grid-template-columns:minmax(0,1fr) 84px}.fm-send{justify-self:stretch}}
+@media print{.fm{display:none}}

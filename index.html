@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="assets/preview.css">
 <link rel="stylesheet" href="assets/preview-study.css">
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/forms.css">
 <script src="assets/theme.js"></script>
 </head>
 <body>
@@ -31,7 +32,7 @@
       <li><a href="#privacy">Privacy</a></li>
       <li><a href="#faq">Questions</a></li>
     </ul>
-    <span class="beta">Private beta</span>
+    <a class="btn beta" href="#beta-tester" data-form="beta">Want to be a beta tester?</a>
     <button type="button" class="look-btn" id="look-toggle" data-next="dark" aria-label="Switch to dark look">
       <svg class="to-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
       <svg class="to-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -395,7 +396,7 @@
       <div class="faq glass" data-reveal>
         <details>
           <summary>Can I download PheraOS now?</summary>
-          <p>Not yet. PheraOS is in a private beta with a small group of testers. We'll put it here when it's available.</p>
+          <p>Not yet. PheraOS is in a private beta with a small group of testers. <a href="#beta-tester" data-form="beta">Apply to be one</a>.</p>
         </details>
         <details>
           <summary>Which computers does it run on?</summary>
@@ -428,10 +429,13 @@
   <section class="closing" aria-labelledby="closing-title">
     <div class="wrap" data-reveal>
       <div>
-        <h2 class="h-sec" id="closing-title">Try a study day in the preview.</h2>
-        <p class="lead">PheraOS is in private beta, so the preview is the best way to see it for now.</p>
+        <h2 class="h-sec" id="closing-title">Want to be a beta tester?</h2>
+        <p class="lead">PheraOS is in private beta. Tell us about yourself and why you'd like to try it early.</p>
       </div>
-      <a class="btn pri lg" href="#preview">Back to the preview</a>
+      <div class="actions">
+        <a class="btn pri lg" href="#beta-tester" data-form="beta">Apply to test</a>
+        <a class="btn lg" href="#support" data-form="support">Contact support</a>
+      </div>
     </div>
   </section>
 </main>
@@ -443,6 +447,7 @@
       <a href="privacy.html">Privacy</a>
       <a href="terms.html">Terms</a>
       <a href="accessibility.html">Accessibility</a>
+      <a href="#support" data-form="support">Support</a>
     </nav>
   </div>
 </footer>
@@ -451,5 +456,6 @@
 <script src="assets/preview-home.js"></script>
 <script src="assets/preview-study.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/forms.js"></script>
 </body>
 </html>

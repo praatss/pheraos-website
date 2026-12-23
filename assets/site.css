@@ -20,7 +20,8 @@
 .links{display:flex;align-items:center;gap:2px;margin:0;padding:0;list-style:none}
 .links a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:99px;font:500 15px/1 var(--sans);color:var(--sub);text-decoration:none;white-space:nowrap}
 .links a:hover{color:var(--ink);background:var(--well)}
-.beta{margin:0 8px 0 12px;font:500 14px/1 var(--sans);color:var(--sub);white-space:nowrap}
+.cap .beta{min-height:44px;margin:0 6px 0 8px;padding:0 18px;font-size:14.5px;font-weight:600}
+.faq details a{color:var(--accent-text);text-underline-offset:3px}
 .look-btn{position:relative;width:44px;height:44px;flex:none;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:var(--glass);box-shadow:var(--edge);color:var(--ink);transition:transform .22s var(--spring),background .2s}
 .look-btn:hover{background:var(--glass-press)}
 .look-btn:active{transform:scale(.92)}
@@ -178,7 +179,7 @@ html[data-look="dark"] .look-btn .to-light{display:block}
   .hero-grid{grid-template-columns:1fr;align-items:start}
   .hero h1{max-width:none}
   .hero-copy{max-width:60ch;justify-self:start}
-  .beta{display:none}
+  .links li:nth-child(2),.links li:nth-child(3){display:none}
   .panel{grid-template-columns:1fr}
   .faq-wrap{grid-template-columns:1fr}
   .faq-title{position:static}
@@ -191,13 +192,14 @@ html[data-look="dark"] .look-btn .to-light{display:block}
   .rail::before{top:12px}
   .facts{grid-template-columns:1fr}
 }
-/* Phones: one row. Preview and Questions stay in the nav, the other links are on the page. */
+/* Phones: one row with the logo, the beta button and the look switch. The other links are on the page. */
 @media (max-width:640px){
-  .links li:nth-child(2),.links li:nth-child(3){display:none}
+  .links{display:none}
+  .cap .beta{margin:0 4px 0 0;padding:0 14px;font-size:14px}
   .themes{display:grid;grid-template-columns:repeat(7,1fr);justify-items:center;margin-inline:-7px}
   .themes button{width:min(44px,100%)}
-  .links a{padding:0 9px}
   .brand-name{display:none}
   .cap{padding:0 8px 0 12px;gap:4px}
   .wk{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 }
+@media (max-width:350px){.site-nav{padding-inline:10px}.cap{padding-left:10px}.cap .beta{padding:0 10px;font-size:13px}}

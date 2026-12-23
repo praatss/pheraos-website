@@ -9,7 +9,8 @@ The website for PheraOS, a study app for senior high school and university stude
 - `assets/theme.js`: the 13 colour themes in light and dark. Loads in `<head>`, without `defer`, so the page never flashes the wrong theme.
 - `assets/base.css`: shared tokens and Liquid Glass parts, used by every page and by the preview
 - `assets/site.css`, `assets/site.js`: the landing page's layout and behaviour
-- `assets/legal.css`: the top bar, reading sheet, contents list, footer and print styles for the legal pages
+- `assets/legal.css`: the top bar, reading sheet, footer and print styles for the legal pages
+- `assets/forms.js`, `assets/forms.css`: the support box and the beta tester box, on every page
 - `assets/preview.css`, `assets/preview-study.css`: the preview's styles
 - `assets/preview-core.js`: the preview's navigation, sample data and shared state
 - `assets/preview-home.js`, `assets/preview-study.js`: the preview's pages
@@ -33,9 +34,15 @@ Then open http://127.0.0.1:8765 in your browser.
 - Your choices are saved in your browser's local storage under `phera.theme` and `phera.look`. Nothing is sent anywhere. To reset them, clear this website's data in your browser's settings.
 - The `theme-color` and `color-scheme` meta tags are updated for each choice.
 
+## The forms
+
+- `ACCESS_KEY` in `forms.js` decides which inbox gets the messages. It's public by design and doesn't show the address.
+- Link to a form with `#support` or `#beta-tester` at the end of the website's address.
+- If the form service or what the forms ask for changes, update `privacy.html` too.
+
 ## Rules to keep
 
-- No cookies, analytics, trackers, forms that send data, web fonts, CDNs or third-party requests.
+- No cookies, analytics, trackers, web fonts or CDNs. The only third-party request is sending a form to Web3Forms.
 - No personal names, email addresses, local paths or tokens in the code or the text.
 - Use the variables in `base.css` and `theme.js` for colour, so all themes work.
 

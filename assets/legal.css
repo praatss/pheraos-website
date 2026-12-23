@@ -1,4 +1,4 @@
-/* Legal and accessibility pages: top bar, reading sheet, contents list, footer and print.
+/* Legal and accessibility pages: top bar, reading sheet, footer and print.
    Colours and type come from base.css and theme.js. The sheet's two neutrals are the only fixed colours here,
    because the sheet needs to be nearly opaque for comfortable reading. */
 :root{--sheet:rgba(255,255,255,.84)}
@@ -15,46 +15,34 @@ html[data-look="dark"]{--sheet:rgba(18,20,32,.88)}
 .bar nav a[aria-current="page"]{background:rgba(var(--ink-rgb),.1);color:var(--ink);font-weight:600}
 html[data-look="dark"] .bar nav a[aria-current="page"]{background:rgba(var(--ink-rgb),.17)}
 
-/* Layout: one reading sheet, with contents beside it on wide screens and above it on phones */
-.legal{padding-top:28px;padding-bottom:64px}
-@media (min-width:960px){
-  .legal{display:grid;grid-template-columns:200px minmax(0,68ch);gap:48px;justify-content:center;align-items:start}
-}
-
-.toc{margin:0 0 28px}
-.toc .k{margin:0 0 6px 12px}
-.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
-.toc a{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border-radius:var(--r-small);font:500 14.5px/1.3 var(--sans);color:var(--sub);text-decoration:none}
-.toc a:hover{background:var(--well);color:var(--ink)}
-.toc .n{min-width:1.3em;font-variant-numeric:tabular-nums}
-@media (min-width:960px){
-  .toc{margin:0;position:sticky;top:104px;max-height:calc(100vh - 128px);max-height:calc(100dvh - 128px);overflow:auto;padding-top:6px}
-}
-
-/* The reading sheet: about 68 characters of text, nearly opaque glass */
-.sheet{position:relative;background:var(--sheet);border-radius:var(--r-card);box-shadow:var(--edge),var(--lift);
-  padding:clamp(24px,5vw,56px);max-width:calc(68ch + 2*clamp(24px,5vw,56px));margin:0 auto}
-.sheet h1{font:400 clamp(30px,4.2vw,44px)/1.08 var(--serif);letter-spacing:-.018em;margin:14px 0 10px;text-wrap:balance}
-.sheet .k{margin:0}
-.sheet .updated{margin:0 0 24px;font-size:14.5px;color:var(--sub)}
-.sheet h2{font:400 22px/1.25 var(--serif);letter-spacing:-.008em;margin:44px 0 12px;scroll-margin-top:112px;text-wrap:balance}
-.sheet h2 .n{display:inline-block;min-width:1.6em;margin-right:6px;font:600 14px/1 var(--sans);color:var(--sub);font-variant-numeric:tabular-nums;vertical-align:.12em}
-.sheet h3{font:600 16px/1.35 var(--sans);margin:28px 0 8px;scroll-margin-top:112px}
-.sheet p,.sheet li{text-wrap:pretty}
-.sheet p{margin:0 0 14px}
-.sheet ul,.sheet ol{margin:0 0 14px;padding-left:1.3em}
-.sheet li{margin:0 0 8px}
-.sheet a{color:var(--accent-text);text-underline-offset:3px;text-decoration-thickness:1px}
+/* Layout: one wide sheet. Each section is a heading on the left and a few short sentences on the right. */
+.legal{padding-top:clamp(20px,3vw,36px);padding-bottom:72px}
+.sheet{background:var(--sheet);border-radius:36px;box-shadow:var(--edge),var(--lift);padding:clamp(32px,7vw,104px) clamp(22px,7vw,104px) clamp(28px,5vw,72px)}
+.sheet-head{padding-bottom:clamp(36px,6vw,80px)}
+.sheet h1{margin:0;font:400 clamp(36px,5vw,60px)/1.06 var(--serif);letter-spacing:-.022em;text-wrap:balance}
+.sheet-lead{max-width:34ch;margin:20px 0 0;font:400 clamp(20px,2.1vw,26px)/1.42 var(--serif);text-wrap:pretty}
+.sheet .updated{margin:22px 0 0;font-size:15px;color:var(--sub)}
+.sheet section{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:14px clamp(32px,5vw,80px);padding:clamp(32px,4.4vw,56px) 0;border-top:1px solid var(--rule);scroll-margin-top:88px}
+.sheet h2{margin:0;font:400 clamp(23px,2.2vw,29px)/1.22 var(--serif);letter-spacing:-.012em;text-wrap:balance}
+.sheet section p,.sheet li{max-width:58ch;font-size:clamp(17px,1.35vw,18.5px);line-height:1.7;text-wrap:pretty}
+.sheet section p{margin:0 0 18px}
+.sheet section>div>:last-child{margin-bottom:0}
+.sheet ul,.sheet ol{margin:0;padding-left:1.2em}
+.sheet li{margin:0 0 14px;padding-left:.3em}
+.sheet li::marker{color:var(--sub)}
+.sheet a{color:var(--accent-text);text-underline-offset:4px;text-decoration-thickness:1px}
 .sheet a:hover{text-decoration-thickness:2px}
-.sheet code{font:500 .92em ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--well);padding:1px 5px;border-radius:6px}
-
-/* "In brief" and notes */
-.brief{background:var(--well);border-radius:var(--r-small);padding:18px 20px 12px;margin:0 0 8px}
-.brief h2{margin:0 0 10px;font-size:20px}
-.brief ul{margin:0;padding-left:1.2em}
-.brief li{margin-bottom:6px}
-.note{background:var(--well);border-radius:var(--r-small);padding:14px 16px;margin:16px 0}
-.note p:last-child,.note ul:last-child{margin-bottom:0}
+.sheet code{font:500 .9em ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--well);padding:2px 6px;border-radius:6px;overflow-wrap:anywhere}
+/* Extra detail, closed until it's wanted */
+.sheet summary{display:inline-flex;align-items:center;gap:12px;min-height:44px;cursor:pointer;list-style:none;font:600 16px/1.3 var(--sans);color:var(--accent-text)}
+.sheet summary::-webkit-details-marker{display:none}
+.sheet summary::after{content:"";flex:none;width:12px;height:12px;background:linear-gradient(currentColor,currentColor) center/12px 1.6px no-repeat,linear-gradient(currentColor,currentColor) center/1.6px 12px no-repeat;transition:transform .3s var(--ease)}
+.sheet details[open] summary::after{transform:rotate(45deg)}
+.sheet details>:not(summary){margin-top:14px}
+@media (max-width:820px){
+  .sheet{border-radius:28px}
+  .sheet section{grid-template-columns:minmax(0,1fr)}
+}
 
 /* Footer: the same links as before */
 .foot{padding:0 0 40px}
@@ -70,7 +58,7 @@ html[data-look="dark"] .bar nav a[aria-current="page"]{background:rgba(var(--ink
 
 @media print{
   html,body{background:#fff!important;color:#000!important}
-  body::before,.top,.toc,.skip,.foot{display:none!important}
+  body::before,.top,.skip,.foot{display:none!important}
   .legal{display:block!important;padding:0!important}
   .sheet{background:none!important;box-shadow:none!important;border-radius:0;padding:0!important;max-width:none!important;margin:0}
   .sheet *{color:#000!important;background:none!important;box-shadow:none!important}
@@ -78,5 +66,4 @@ html[data-look="dark"] .bar nav a[aria-current="page"]{background:rgba(var(--ink
   .sheet p,.sheet li{orphans:3;widows:3}
   .sheet a{text-decoration:underline}
   .sheet a[href^="http"]::after{content:" (" attr(href) ")";font-size:.9em}
-  .brief{box-shadow:inset 0 0 0 .5pt #000!important}
 }
