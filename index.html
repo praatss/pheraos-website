@@ -1,12 +1,24 @@
 <!DOCTYPE html>
-<html lang="en-AU">
+<html lang="en-AU" data-look="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PheraOS: the student operating environment</title>
 <meta name="description" content="PheraOS is a calm, local-first study environment for Mac: plan your week, lock in with Phera Mode and review what you've learned. Currently in private beta.">
-<meta name="theme-color" content="#9CC4F2">
-<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#1B2F8F">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://pheraos.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PheraOS">
+<meta property="og:title" content="PheraOS: Study, without the noise.">
+<meta property="og:description" content="A study app for Mac that plans your week and helps you stay on one task.">
+<meta property="og:url" content="https://pheraos.app/">
+<meta property="og:image" content="https://pheraos.app/assets/share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PheraOS, a study app for Mac, with the words: Study, without the noise.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <script>
   document.documentElement.classList.add('js');
@@ -33,10 +45,6 @@
       <li><a href="#faq">Questions</a></li>
     </ul>
     <a class="btn beta" href="#beta-tester" data-form="beta">Want to be a beta tester?</a>
-    <button type="button" class="look-btn" id="look-toggle" data-next="dark" aria-label="Switch to dark look">
-      <svg class="to-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
-      <svg class="to-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-    </button>
   </nav>
 </header>
 
@@ -62,10 +70,6 @@
       <div class="dock glass" role="region" aria-labelledby="pick-title">
         <p class="dock-title"><span id="pick-title">Pick a theme</span> <span class="theme-name" id="theme-name" aria-live="polite">Aurora Sapphire</span></p>
         <div class="themes" id="themes" role="group" aria-label="Themes"></div>
-        <div class="switch" role="group" aria-label="Look">
-          <button type="button" data-look-set="light" aria-pressed="true">Light</button>
-          <button type="button" data-look-set="dark" aria-pressed="false">Dark</button>
-        </div>
       </div>
 
       <div class="stage">

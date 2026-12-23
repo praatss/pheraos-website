@@ -6,7 +6,7 @@ The website for PheraOS, a study app for senior high school and university stude
 
 - `index.html`: the landing page, with an interactive preview of the app
 - `privacy.html`, `terms.html`, `accessibility.html`: the legal and accessibility pages
-- `assets/theme.js`: the 13 colour themes in light and dark. Loads in `<head>`, without `defer`, so the page never flashes the wrong theme.
+- `assets/theme.js`: the 13 colour themes. Loads in `<head>`, without `defer`, so the page never flashes the wrong theme.
 - `assets/base.css`: shared tokens and Liquid Glass parts, used by every page and by the preview
 - `assets/site.css`, `assets/site.js`: the landing page's layout and behaviour
 - `assets/legal.css`: the top bar, reading sheet, footer and print styles for the legal pages
@@ -15,6 +15,7 @@ The website for PheraOS, a study app for senior high school and university stude
 - `assets/preview-core.js`: the preview's navigation, sample data and shared state
 - `assets/preview-home.js`, `assets/preview-study.js`: the preview's pages
 - `assets/logo.svg`: the logo
+- `assets/share.jpg`: the link preview picture (1200 × 630). X and other apps keep old copies, so give a new picture a new file name and update the `og:image` tag on every page.
 
 ## View it locally
 
@@ -28,11 +29,11 @@ Then open http://127.0.0.1:8765 in your browser.
 
 ## How the themes work
 
-- `theme.js` sets CSS variables on `<html>`. Everything on the site takes its colours from those variables, so every theme works in both looks.
-- Each theme has a light and a dark look. The look follows the choice you make on the page, and the default is Aurora Sapphire in light.
-- The text colours for each theme and look are calculated in code to reach at least 4.5:1 contrast against the background and cards.
-- Your choices are saved in your browser's local storage under `phera.theme` and `phera.look`. Nothing is sent anywhere. To reset them, clear this website's data in your browser's settings.
-- The `theme-color` and `color-scheme` meta tags are updated for each choice.
+- `theme.js` sets CSS variables on `<html>`. Everything on the site takes its colours from those variables, so every theme works.
+- The site is dark only, and the default theme is Aurora Sapphire. The app itself also has a light look.
+- The text colours for each theme are calculated in code to reach at least 4.5:1 contrast against the background and cards.
+- Your theme is saved in your browser's local storage under `phera.theme`. Nothing is sent anywhere. To reset it, clear this website's data in your browser's settings.
+- The `theme-color` meta tag is updated for each choice.
 
 ## The forms
 

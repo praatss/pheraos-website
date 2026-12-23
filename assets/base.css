@@ -1,10 +1,11 @@
 /* PheraOS website: shared tokens and Liquid Glass parts, used by every page and by the preview.
-   Colours come from theme.js. The values here are the default theme (Aurora Sapphire, light) for when scripts are off.
+   Colours come from theme.js. The values here are the default theme (Aurora Sapphire) for when scripts are off.
+   The site is dark only: every page has data-look="dark" on <html>.
    System fonts only: New York and SF on Apple devices. No web fonts or third-party requests. */
 :root{
-  --m0:#C9D8FF;--m1:#9CC4F2;--m2:#C7B8F5;--m3:#E3ECFF;--m4:#8FD3EC;--m5:#AFB8F4;--m6:#D8E2FF;--m7:#BCAEF0;--m8:#A6E0F0;
-  --accent:#2457D6;--accent-rgb:36,87,214;--accent-text:#214db9;--on-accent:#fff;
-  --ink:rgb(18,23,41);--ink-rgb:18,23,41;--sub:rgba(18,23,41,.72);
+  --m0:#0A1740;--m1:#1B2F8F;--m2:#412789;--m3:#0E3978;--m4:#0D3C51;--m5:#2B3367;--m6:#0B1C4E;--m7:#3C2987;--m8:#0E3C5B;
+  --accent:#7FD8FF;--accent-rgb:127,216,255;--accent-text:#89DAFE;--on-accent:#121729;
+  --ink:rgb(18,23,41);--ink-rgb:18,23,41;--sub:rgba(247,247,247,0.85);
   --card:rgba(255,255,255,.42);--hair:rgba(255,255,255,.75);--rule:rgba(18,23,41,.1);--well:rgba(18,23,41,.045);--track:rgba(18,23,41,.09);
   --glass:rgba(255,255,255,.34);--glass-strong:rgba(255,255,255,.62);--glass-press:rgba(255,255,255,.55);
   --edge:inset 0 1px 0 rgba(255,255,255,.85),inset 0 0 0 .6px rgba(255,255,255,.55),inset 0 -1px 1px rgba(255,255,255,.25);

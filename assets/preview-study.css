@@ -236,8 +236,7 @@
 .pv-app .ps-theme[aria-pressed="true"] .ps-sw{box-shadow:inset 0 0 0 2px var(--ink)}
 .pv-app .ps-theme[aria-pressed="true"]{font-weight:600}
 .pv-app .ps-theme-row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
-.pv-app .ps-look{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
-.pv-app .ps-look p{font:400 11px/1.4 var(--sans);color:var(--sub);max-width:420px}
+.pv-app .ps-look{font:400 11px/1.4 var(--sans);color:var(--sub);max-width:none}
 
 /* Matched against the app: Grades and Me. */
 .pv-app .ps-ringbox .ps-ring,.pv-app .ps-level .ps-ring{overflow:visible}

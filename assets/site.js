@@ -1,4 +1,4 @@
-/* PheraOS homepage behaviour: the theme dock, the light and dark controls, and small reveals.
+/* PheraOS homepage behaviour: the theme dock and small reveals.
    Uses PheraTheme from theme.js. The app preview has its own picker; both stay in step through the 'pheratheme' event. */
 (function () {
   'use strict';
@@ -9,8 +9,6 @@
 
   var picker = document.getElementById('themes');
   var nameEl = document.getElementById('theme-name');
-  var looks = document.querySelectorAll('[data-look-set]');
-  var toggle = document.getElementById('look-toggle');
 
   // One button per theme, built from the same list the app uses.
   if (picker) {
@@ -34,24 +32,12 @@
       });
     }
     if (nameEl && current) nameEl.textContent = current.name;
-    Array.prototype.forEach.call(looks, function (b) {
-      b.setAttribute('aria-pressed', String(b.dataset.lookSet === look));
-    });
-    if (toggle) {
-      var next = look === 'dark' ? 'light' : 'dark';
-      toggle.dataset.next = next;
-      toggle.setAttribute('aria-label', 'Switch to ' + next + ' look');
-    }
   }
 
   if (picker) picker.addEventListener('click', function (e) {
     var b = e.target.closest('button[data-key]');
     if (b) T.set(b.dataset.key);
   });
-  Array.prototype.forEach.call(looks, function (b) {
-    b.addEventListener('click', function () { T.setLook(b.dataset.lookSet); });
-  });
-  if (toggle) toggle.addEventListener('click', function () { T.setLook(toggle.dataset.next); });
   document.addEventListener('pheratheme', sync);
   sync();
 

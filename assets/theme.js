@@ -2,8 +2,8 @@
    Load this in <head>, without defer, so the page never flashes the wrong theme.
 
    PheraTheme.list                 [{key, name, dark[9], light[9], swatch(look)}]
-   PheraTheme.key / .look          current theme key, and 'light' or 'dark'
-   PheraTheme.set(key)  .setLook('light' | 'dark')
+   PheraTheme.key / .look          current theme key, and always 'dark': this website has no light look
+   PheraTheme.set(key)
    document event 'pheratheme'     fired after every change */
 (function () {
   'use strict';
@@ -99,7 +99,7 @@
   function read(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function write(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private browsing: the choice just isn't kept */ } }
   function find(k) { return list.filter(function (t) { return t.key === k; })[0]; }
-  var api = { list: list, key: find(read('phera.theme')) ? read('phera.theme') : DEFAULT, look: read('phera.look') === 'dark' ? 'dark' : 'light', resolve: resolve, find: find };
+  var api = { list: list, key: find(read('phera.theme')) ? read('phera.theme') : DEFAULT, look: 'dark', resolve: resolve, find: find };
   function meta(name, v) { var m = document.querySelector('meta[name="' + name + '"]'); if (m) m.setAttribute('content', v); }
   function apply() {
     var t = find(api.key), r = resolve(t, api.look), st = root.style, dark = api.look === 'dark';
@@ -116,6 +116,7 @@
     document.dispatchEvent(new CustomEvent('pheratheme', { detail: { key: t.key, look: api.look } }));
   }
   api.set = function (k) { if (!find(k) || k === api.key) return; api.key = k; write('phera.theme', k); apply(); };
-  api.setLook = function (l) { l = l === 'dark' ? 'dark' : 'light'; if (l === api.look) return; api.look = l; write('phera.look', l); apply(); };
+  // The site used to have a light look. Forget that choice if an earlier visit saved one.
+  try { localStorage.removeItem('phera.look'); } catch (e) { /* private browsing */ }
   window.PheraTheme = api; apply();
 })();

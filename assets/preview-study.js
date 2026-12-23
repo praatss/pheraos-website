@@ -427,10 +427,7 @@
   function appearanceHtml() {
     var look = T.look;
     return '<section class="ps-cardbox" aria-labelledby="ps-app"><div class="ps-theme-row"><h4 class="ps-k" id="ps-app">' + sym('s-palette') + 'Appearance</h4>' +
-      '<div class="ps-look"><div class="switch" role="group" aria-label="Preview look">' +
-      '<button type="button" data-look-set="light" aria-pressed="' + (look === 'light') + '">Light</button>' +
-      '<button type="button" data-look-set="dark" aria-pressed="' + (look === 'dark') + '">Dark</button></div>' +
-      '<p>A preview control for this website. PheraOS follows macOS light and dark.</p></div></div>' +
+      '<p class="ps-look">This preview shows the dark look. PheraOS follows your Mac’s light or dark setting.</p></div>' +
       '<div class="ps-themes">' + T.list.map(function (t) {
         var on = T.key === t.key;
         return '<button type="button" class="ps-theme" data-theme-key="' + t.key + '" aria-pressed="' + on + '" aria-label="' + E(t.name) + '"><span class="ps-sw" style="background:' + t.swatch(look) + '"></span><span>' + E(t.name) + '</span></button>';
@@ -461,10 +458,8 @@
   function renderAppearance() {
     var box = $('.ps-me [data-appearance]'); if (!box) return;
     var key = document.activeElement && document.activeElement.getAttribute && document.activeElement.getAttribute('data-theme-key');
-    var lookBtn = document.activeElement && document.activeElement.getAttribute && document.activeElement.getAttribute('data-look-set');
     box.innerHTML = appearanceHtml();
     if (key) { var b = $('[data-theme-key="' + key + '"]', box); if (b) b.focus({ preventScroll: true }); }
-    if (lookBtn) { var l = $('[data-look-set="' + lookBtn + '"]', box); if (l) l.focus({ preventScroll: true }); }
   }
 
   /* ── Wiring ── */
@@ -533,9 +528,8 @@
   // Me
   var meSec = $('.ps-me');
   if (meSec) meSec.addEventListener('click', function (e) {
-    var t = e.target.closest('[data-theme-key],[data-look-set]'); if (!t) return;
-    if (t.hasAttribute('data-theme-key')) T.set(t.getAttribute('data-theme-key'));
-    else T.setLook(t.getAttribute('data-look-set'));
+    var t = e.target.closest('[data-theme-key]');
+    if (t) T.set(t.getAttribute('data-theme-key'));
   });
   document.addEventListener('pheratheme', function () { renderAppearance(); renderSubjects(); });
 
