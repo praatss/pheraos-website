@@ -1,32 +1,227 @@
 <!DOCTYPE html>
 <html lang="en-AU">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Privacy policy — PheraOS</title><meta name="color-scheme" content="dark"><meta name="theme-color" content="#050505">
-<link rel="icon" href="assets/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css"></head>
-<body><a class="skip" href="#main">Skip to content</a>
-<header class="nav scrolled"><div class="wrap"><a class="brand" href="./" aria-label="PheraOS home"><img src="assets/logo.svg" alt="" width="26" height="26">PheraOS</a><ul><li><a href="./#preview">Preview</a></li><li><a href="./#tools">Tools</a></li><li><a href="./#privacy">Privacy</a></li><li><a href="./#faq">Questions</a></li></ul><span class="state"><i aria-hidden="true"></i>Private beta</span></div></header>
-<main id="main" class="doc">
-<p class="label">Legal · Privacy</p>
-<h1>Privacy policy</h1><p class="updated">Last updated 19 December 2026</p>
-<p>This policy covers this website and the PheraOS app. We've kept it short because we collect very little.</p>
-<h2>This website</h2>
-<ul><li><strong>No cookies.</strong> This site doesn't set any cookies, so there's no cookie banner to accept.</li>
-<li><strong>No analytics or trackers.</strong> We don't use Google Analytics, advertising pixels or similar tools.</li>
-<li><strong>No third-party content.</strong> Fonts, images and scripts are all served from this site. No videos, maps or social media widgets are embedded.</li>
-<li><strong>No forms.</strong> The site doesn't ask for your name, email or anything else.</li>
-<li><strong>Hosting.</strong> The site is hosted on GitHub Pages. GitHub may keep standard server logs, such as IP addresses, for security. See GitHub's own privacy statement for details.</li>
-<li><strong>The interactive preview</strong> runs only in your browser. Anything you type or tick in it is not saved or sent anywhere, and it's gone when you leave the page.</li></ul>
-<h2>The PheraOS app</h2>
-<ul><li>PheraOS is local-first. Your tasks, notes, study cards and progress are stored on your own device.</li>
-<li>Phera Intelligence (AI) is optional and off until you turn it on. When you use a cloud AI provider, the text you send goes to that provider under its own privacy terms. Providers that run on your Mac keep everything on your device.</li>
-<li>The private beta keeps a crash log and counts of which features are used, on the tester's own computer. Testers choose whether to send it to us. Notes, tasks and file contents are never included.</li>
-<li>We don't sell personal information, and PheraOS shows no ads.</li></ul>
-<h2>Your rights</h2>
-<p>We aim to handle personal information in line with the Australian Privacy Principles. Because we hold almost nothing about you, there's usually nothing to access or correct, but you're welcome to ask.</p>
-<h2>Contact</h2>
-<p>For privacy questions, <a href="https://github.com/praatss/pheraos-website/issues">open an issue on this website's GitHub repository</a>.</p>
-<h2>Changes</h2>
-<p>If this policy changes, we'll update this page and the date at the top.</p>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#9CC4F2">
+<meta name="color-scheme" content="light">
+<title>Privacy policy · PheraOS</title>
+<meta name="description" content="How PheraOS handles your information: this website, the app in private beta, AI providers, and your rights under Australian privacy law.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/legal.css">
+<script src="assets/theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="top wrap">
+  <header class="bar glass blur">
+    <a class="brand" href="./" aria-label="PheraOS home"><img src="assets/logo.svg" alt="" width="26" height="26">PheraOS</a>
+    <nav aria-label="Legal">
+      <ul>
+        <li><a href="privacy.html" aria-current="page">Privacy</a></li>
+        <li><a href="terms.html">Terms</a></li>
+        <li><a href="accessibility.html">Accessibility</a></li>
+      </ul>
+    </nav>
+  </header>
+</div>
+
+<main id="main" class="wrap legal">
+  <nav class="toc" aria-labelledby="toc-title">
+    <p class="k" id="toc-title">Contents</p>
+    <ol>
+      <li><a href="#in-brief">In brief</a></li>
+      <li><a href="#who-we-are"><span class="n">1</span>Who we are and how to contact us</a></li>
+      <li><a href="#scope"><span class="n">2</span>What this policy covers</a></li>
+      <li><a href="#website"><span class="n">3</span>This website</a></li>
+      <li><a href="#app"><span class="n">4</span>The PheraOS app</a></li>
+      <li><a href="#not-do"><span class="n">5</span>What we don't do</a></li>
+      <li><a href="#under-18"><span class="n">6</span>If you're under 18</a></li>
+      <li><a href="#keeping"><span class="n">7</span>How long information is kept, and deleting it</a></li>
+      <li><a href="#security"><span class="n">8</span>Security</a></li>
+      <li><a href="#rights"><span class="n">9</span>Your rights and making a complaint</a></li>
+      <li><a href="#overseas"><span class="n">10</span>Overseas providers and services</a></li>
+      <li><a href="#changes"><span class="n">11</span>Changes to this policy</a></li>
+    </ol>
+  </nav>
+
+  <article class="sheet">
+    <p class="k">Legal · Privacy</p>
+    <h1>Privacy policy</h1>
+    <p class="updated">Last updated 23 December 2026</p>
+
+    <section class="brief" aria-labelledby="in-brief">
+      <h2 id="in-brief">In brief</h2>
+      <ul>
+        <li>This website sets no cookies and uses no analytics, trackers, advertising or forms.</li>
+        <li>PheraOS keeps your study data on your Mac. We don't receive it.</li>
+        <li>Some features send data only when you use them, such as the sites you open and any AI provider you connect (in builds that include AI).</li>
+        <li>API keys you enter are kept in your Mac's Keychain, not in the app's database.</li>
+        <li>Our contact channel is public GitHub issues. Don't put personal information in them.</li>
+      </ul>
+    </section>
+
+    <section id="who-we-are" aria-labelledby="h-who">
+      <h2 id="h-who"><span class="n">1</span>Who we are and how to contact us</h2>
+      <p>PheraOS is a study app for senior high school and university students. It is in private beta and is developed in Australia.</p>
+      <p>For privacy questions, <a href="https://github.com/praatss/pheraos-website/issues">open an issue on this website's GitHub repository</a>.</p>
+      <div class="note">
+        <p><strong>GitHub issues are public.</strong> Anyone can read them, and they stay public. Don't include personal information: no names, email addresses, phone numbers, school or university details, account details, or screenshots that show any of these.</p>
+        <p>We don't yet have a private contact route. If your question needs one, say so in the issue, without the details.</p>
+      </div>
+    </section>
+
+    <section id="scope" aria-labelledby="h-scope">
+      <h2 id="h-scope"><span class="n">2</span>What this policy covers</h2>
+      <p>This policy covers:</p>
+      <ul>
+        <li>this website, at the address where you are reading this page</li>
+        <li>the PheraOS app during its private beta, as described in section 4</li>
+      </ul>
+      <p>It doesn't cover the websites, AI providers, search engines or other services you use through PheraOS. Those services have their own privacy policies, and you should read them.</p>
+      <p>Friends and messaging need a server and are not part of the private beta. We'll publish a separate, updated policy before they're offered.</p>
+    </section>
+
+    <section id="website" aria-labelledby="h-website">
+      <h2 id="h-website"><span class="n">3</span>This website</h2>
+      <ul>
+        <li><strong>No cookies.</strong> This website doesn't set cookies.</li>
+        <li><strong>No analytics, trackers or advertising.</strong> The site doesn't use analytics tools, advertising pixels or tracking scripts.</li>
+        <li><strong>No forms.</strong> Nothing you type on this site is sent to us. The preview has text fields and tick boxes, but nothing in it is submitted.</li>
+        <li><strong>No third-party content.</strong> Fonts, styles and scripts are all served from this site. The site uses the fonts already on your device and doesn't load videos, maps, social media widgets or web fonts from other companies.</li>
+        <li><strong>Your theme choices.</strong> The light or dark look and the colour theme you pick are saved in your browser's local storage, under the names <code>phera.look</code> and <code>phera.theme</code>. They stay on your device and are never sent to us. To remove them, clear this website's data in your browser's settings.</li>
+        <li><strong>The preview.</strong> Anything you type or tick in the preview stays in the page. It isn't saved or sent anywhere, and it's cleared when you reload.</li>
+        <li><strong>Hosting.</strong> GitHub Pages hosts this website. GitHub may keep technical logs, such as IP addresses, to run and secure its service. Read <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a> for details.</li>
+      </ul>
+    </section>
+
+    <section id="app" aria-labelledby="h-app">
+      <h2 id="h-app"><span class="n">4</span>The PheraOS app</h2>
+      <div class="note">
+        <p><strong>Features differ between builds.</strong> The private beta is smaller than the app we're developing. It's covered first. The rest of this section describes the full app, including features the beta doesn't have.</p>
+      </div>
+
+      <h3>The private beta</h3>
+      <ul>
+        <li><strong>It makes no network requests of its own.</strong> The beta has no AI, no built-in browser, no Learn hub, no Obsidian link and no Friends. Links you add to a subject open in your own browser.</li>
+        <li><strong>Your invitation token is checked on your computer.</strong> We aren't told when you activate the beta, and there's no account.</li>
+        <li><strong>It keeps its own log, on your computer.</strong> The log holds crashes, errors, and how many times each page and action was used. It doesn't record what you type, your notes, tasks, titles or file names, or your token.</li>
+        <li><strong>You decide whether to send it.</strong> Settings → Beta feedback saves a report you can read first. Nothing is sent for you, and you can delete the log there.</li>
+        <li><strong>It's a separate app.</strong> The beta has its own data folder and doesn't share data with any other version of PheraOS.</li>
+      </ul>
+      <h3>What stays on your Mac</h3>
+      <ul>
+        <li>Your subjects, marks, notes, tasks, study cards, focus sessions and progress are stored in a local database on your Mac.</li>
+        <li><strong>Backups.</strong> Back up now saves a copy of the database into a backups folder inside the app's data folder. The copy stays on your Mac.</li>
+        <li><strong>Importing from Performative 1.0.</strong> If you import from the earlier app, PheraOS reads the old database on your Mac and writes to its own. It doesn't change the original.</li>
+        <li><strong>Keys and sign-ins</strong> are kept in the macOS Keychain (see Keys below).</li>
+        <li><strong>FileVault.</strong> If you turn on FileVault, macOS encrypts your disk, including the app's data. We recommend it.</li>
+      </ul>
+
+      <h3>What can send data, and when</h3>
+      <ul>
+        <li><strong>The Focus Browser.</strong> Pages you open are loaded from the sites you visit, the way any browser works. Those sites see the usual details, such as your IP address. PheraOS doesn't send your history or bookmarks to us. Bookmarks and history stay on your Mac. You can turn history off, clear it, or clear cookies and site data from the browser's settings.</li>
+        <li><strong>Search suggestions.</strong> As you type in the address bar, the text may be sent to the search engine you chose, if that engine offers suggestions. Google and DuckDuckGo do. The other engines in the list don't send suggestions. Searches go to the engine you pick.</li>
+        <li><strong>Learn hub.</strong> Opening a topic looks up an overview and related reading on Wikipedia, using the topic's name. If you add a YouTube API key, searches for lessons go to Google's YouTube Data API. Your key is sent with those searches, so Google can link them to your key. Videos play in YouTube's embedded player, which is provided by YouTube and governed by YouTube's terms and privacy policy.</li>
+        <li><strong>Study browsing and website checks.</strong> During a focus session, PheraOS can check the address of the front tab in Safari, Chrome or Brave against your block list. It reads that address only while the browser is in front, during an unpaused focus session, and only if you have blocked sites. Nothing is sent anywhere. A match is saved on your Mac. macOS asks for Automation permission before PheraOS can read a browser's address.</li>
+        <li><strong>App checks in focus sessions.</strong> During an active focus session, when another app comes to the front, PheraOS checks it against your block list. A match is saved on your Mac.</li>
+        <li><strong>Calendar.</strong> If you allow Calendar access, PheraOS reads and changes events in the Calendar app on your Mac, through macOS. It doesn't copy them into its own database and doesn't send them to us. Calendar accounts you've added on your Mac sync events through their own services, under their own terms.</li>
+        <li><strong>Apple Reminders.</strong> When you choose Add to Apple Reminders, PheraOS creates a reminder with the due date in the Reminders app. From there, Apple's account settings decide where it goes, such as to your iPhone or Apple Watch.</li>
+        <li><strong>Notifications.</strong> If you allow notifications, PheraOS shows them from your Mac, such as when a focus session or break ends. They don't go through a server.</li>
+        <li><strong>Obsidian (in builds with Obsidian).</strong> If you connect a vault, PheraOS writes its own notes into a folder called Performative inside that vault, on your Mac. It doesn't change other files or delete anything, and it backs up a file before replacing it. If your vault syncs through a service you use, that service handles the sync.</li>
+      </ul>
+
+      <h3>AI providers (in builds with AI)</h3>
+      <p>Some builds let you connect AI providers yourself. You can connect Cerebras, Ollama (which runs on your Mac), OpenAI, Anthropic, Google Gemini, Groq, OpenRouter, or a custom service that uses the OpenAI-compatible format. Most need your own API key.</p>
+      <ul>
+        <li><strong>What's sent.</strong> When you ask the assistant or a coach something, your message goes to the provider. PheraOS also sends any context you've allowed. Each kind of context is off until you switch it on, so tasks, notes, calendar events and the rest are only sent if you turn them on.</li>
+        <li><strong>Study material.</strong> When you ask Study or Learn to make cards, questions, concepts, summaries or objectives from your sources, the passages you chose are sent to your study provider. The context switches don't apply to these passages.</li>
+        <li><strong>More than one provider.</strong> By default, each assistant message goes to up to three connected providers at the same time, and the first usable reply is used. To send messages to one provider only, choose it in Settings.</li>
+        <li><strong>Local-only mode.</strong> When it's on, PheraOS uses only the providers it counts as local: Ollama, and addresses on your own Mac (localhost, 127.0.0.1 or [::1]). Other providers get nothing. Every Ollama address counts as local, so if you point Ollama at another computer, your messages go to that computer.</li>
+        <li><strong>Provider rules.</strong> Each provider has its own privacy terms, data retention and location. Check their settings for options about training on your data. Some providers are based overseas.</li>
+      </ul>
+
+      <h3>Keys</h3>
+      <ul>
+        <li>API keys, including the YouTube key, are saved only in the macOS Keychain under PheraOS's own service name. They aren't written to the database or to logs.</li>
+        <li>PheraOS can set, replace or remove a key, but it can't show a key once it's saved.</li>
+        <li>A key is sent only to the provider it belongs to.</li>
+      </ul>
+
+      <h3>Logs and diagnostics</h3>
+      <ul>
+        <li>The app doesn't send analytics or telemetry to us.</li>
+        <li><strong>Diagnostics.</strong> Settings → Diagnostics makes a troubleshooting report on your Mac. It lists versions, how many items you have of each kind, which integrations are on, and some settings. It leaves out your notes, tasks and events, keys, file paths and web addresses. It leaves your Mac only if you copy it and send it.</li>
+      </ul>
+    </section>
+
+    <section id="not-do" aria-labelledby="h-not">
+      <h2 id="h-not"><span class="n">5</span>What we don't do</h2>
+      <ul>
+        <li>We don't sell personal information, and we don't share it for advertising.</li>
+        <li>We don't show ads, and we don't use analytics, trackers or advertising pixels.</li>
+        <li>We don't receive your study data, notes, tasks, marks or files. They stay on your Mac.</li>
+        <li>We don't train AI models on your data. PheraOS doesn't train models of its own. Providers you connect have their own rules.</li>
+        <li>The beta doesn't ask for your age.</li>
+        <li>The app doesn't need an account. The only accounts are the optional Friends accounts, which aren't part of the beta.</li>
+      </ul>
+    </section>
+
+    <section id="under-18" aria-labelledby="h-18">
+      <h2 id="h-18"><span class="n">6</span>If you're under 18</h2>
+      <p>If you're under 18, talk to a parent, carer or your school before you use PheraOS, and before you connect an AI provider or sign up for any other online service. Some services have their own age rules, and you may need a parent's permission to meet them.</p>
+      <p>Friends, when it's offered, will be covered by its own policy.</p>
+    </section>
+
+    <section id="keeping" aria-labelledby="h-keep">
+      <h2 id="h-keep"><span class="n">7</span>How long information is kept, and deleting it</h2>
+      <p>We don't hold your study data, so there's nothing on our side to delete. On your Mac, your data stays until you delete it.</p>
+      <ul>
+        <li><strong>Individual items.</strong> Delete notes, tasks, cards and other items in the app.</li>
+        <li><strong>Browser data.</strong> In the Focus Browser, clear the history, and clear cookies and site data.</li>
+        <li><strong>Keys.</strong> Remove saved keys from the app's settings. To remove every saved key, open Keychain Access and search for PheraOS or performative, then delete the matching entries.</li>
+        <li><strong>Everything.</strong> The app doesn't have a delete-everything button yet. To remove all PheraOS data from your Mac, quit the app, delete it, then delete its data folder in Library, then Application Support. The beta's folder is called app.pheraos.beta. In other versions the name includes "performative". Delete the keys as above too.</li>
+        <li><strong>Obsidian notes.</strong> Notes PheraOS wrote to your vault stay in the vault. Delete them there.</li>
+        <li><strong>Exporting.</strong> Back up now saves a copy of the database. Settings also lets you export a layout template, which leaves out personal fields. There's no full export of your data yet.</li>
+      </ul>
+    </section>
+
+    <section id="security" aria-labelledby="h-sec">
+      <h2 id="h-sec"><span class="n">8</span>Security</h2>
+      <p>Your study data stays on your Mac, where FileVault can protect it. Keys are kept in the Keychain. The app has no analytics, and the website uses no third-party code.</p>
+      <p>No system is perfect. The app hasn't had an independent security review yet. Beta builds aren't signed with an Apple Developer ID, so macOS may ask you to confirm before it opens them. Keep your Mac updated, use a strong password, and back up anything important.</p>
+    </section>
+
+    <section id="rights" aria-labelledby="h-rights">
+      <h2 id="h-rights"><span class="n">9</span>Your rights and making a complaint</h2>
+      <p>The Privacy Act 1988 (Cth) and the Australian Privacy Principles give you rights, including the right to ask what personal information an organisation holds about you, to ask for it to be corrected, and to make a complaint.</p>
+      <p>The Privacy Act may not apply to us, because of its small business exemption. We aim to follow the Australian Privacy Principles anyway. Because we don't receive your study data, we usually hold little or nothing about you. You can still ask, using the contact in section 1.</p>
+      <p>If you aren't satisfied with our response, you can complain to the Office of the Australian Information Commissioner at <a href="https://www.oaic.gov.au">www.oaic.gov.au</a>. The OAIC usually asks you to raise the issue with us first.</p>
+    </section>
+
+    <section id="overseas" aria-labelledby="h-over">
+      <h2 id="h-over"><span class="n">10</span>Overseas providers and services</h2>
+      <p>GitHub, which hosts this website, is based in the United States. AI providers and other services you connect may store or process information overseas. Their own policies explain where.</p>
+    </section>
+
+    <section id="changes" aria-labelledby="h-chg">
+      <h2 id="h-chg"><span class="n">11</span>Changes to this policy</h2>
+      <p>We'll update this page when our practices change, and we'll change the date at the top when we do.</p>
+    </section>
+  </article>
 </main>
-<footer><div class="wrap"><span>© 2026 PheraOS</span><nav aria-label="Footer"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="accessibility.html">Accessibility</a></nav></div></footer>
-</body></html>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>© 2026 PheraOS</span>
+    <nav aria-label="Footer">
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="accessibility.html">Accessibility</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,98 @@
+/* PheraOS website: shared tokens and Liquid Glass parts, used by every page and by the preview.
+   Colours come from theme.js. The values here are the default theme (Aurora Sapphire, light) for when scripts are off.
+   System fonts only: New York and SF on Apple devices. No web fonts or third-party requests. */
+:root{
+  --m0:#C9D8FF;--m1:#9CC4F2;--m2:#C7B8F5;--m3:#E3ECFF;--m4:#8FD3EC;--m5:#AFB8F4;--m6:#D8E2FF;--m7:#BCAEF0;--m8:#A6E0F0;
+  --accent:#2457D6;--accent-rgb:36,87,214;--accent-text:#214db9;--on-accent:#fff;
+  --ink:rgb(18,23,41);--ink-rgb:18,23,41;--sub:rgba(18,23,41,.72);
+  --card:rgba(255,255,255,.42);--hair:rgba(255,255,255,.75);--rule:rgba(18,23,41,.1);--well:rgba(18,23,41,.045);--track:rgba(18,23,41,.09);
+  --glass:rgba(255,255,255,.34);--glass-strong:rgba(255,255,255,.62);--glass-press:rgba(255,255,255,.55);
+  --edge:inset 0 1px 0 rgba(255,255,255,.85),inset 0 0 0 .6px rgba(255,255,255,.55),inset 0 -1px 1px rgba(255,255,255,.25);
+  --lift:0 1px 2px rgba(18,23,41,.05),0 10px 30px -12px rgba(18,23,41,.18);
+  --mesh:radial-gradient(60% 70% at 62% 40%,var(--m4),transparent 70%),radial-gradient(60% 60% at 100% 0,var(--m2),transparent 70%),radial-gradient(60% 60% at 45% 100%,var(--m7),transparent 70%),linear-gradient(120deg,var(--m0),var(--m1) 45%,var(--m5));
+  --warn:#a34a00;--good:#1b7a3d;--bad:#c02a2a;
+  --serif:ui-serif,"New York","Iowan Old Style",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --round:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --ease:cubic-bezier(.22,.61,.12,1);--spring:cubic-bezier(.3,1.5,.5,1);
+  --gutter:clamp(18px,4vw,48px);--max:1240px;
+  --r-card:28px;--r-ctl:14px;--r-small:10px;
+}
+html[data-look="dark"]{
+  --ink:rgb(247,247,247);--ink-rgb:247,247,247;
+  --card:rgba(255,255,255,.075);--hair:rgba(255,255,255,.12);--rule:rgba(255,255,255,.12);--well:rgba(247,247,247,.06);--track:rgba(247,247,247,.14);
+  --glass:rgba(20,22,34,.34);--glass-strong:rgba(18,20,32,.66);--glass-press:rgba(255,255,255,.14);
+  --edge:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 .6px rgba(255,255,255,.13);
+  --lift:0 1px 2px rgba(0,0,0,.2),0 14px 34px -12px rgba(0,0,0,.5);
+  --warn:#ffb35c;--good:#6fe09a;--bad:#ff9d94;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--m1);-webkit-text-size-adjust:100%;scroll-padding-top:96px}
+body{margin:0;color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--mesh) 0 0/100% 100% no-repeat;transition:background-image .6s ease}
+h1,h2,h3,h4,p{margin:0}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+::selection{background:var(--accent);color:var(--on-accent)}
+:focus-visible{outline:2px solid var(--accent-text);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:10px;background:var(--ink);color:var(--m3);padding:10px 16px;border-radius:12px;z-index:100;text-decoration:none}
+.skip:focus{left:var(--gutter)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:calc(var(--max) + var(--gutter)*2);margin:0 auto;padding:0 var(--gutter)}
+
+/* Website type. The app preview uses the app's own sizes instead. */
+.h-hero{font:400 clamp(34px,4.5vw,58px)/1.06 var(--serif);letter-spacing:-.022em;text-wrap:balance}
+.h-sec{font:400 clamp(27px,3vw,40px)/1.14 var(--serif);letter-spacing:-.016em;text-wrap:balance}
+.h-sub{font:500 19px/1.3 var(--serif);letter-spacing:-.004em}
+.lead{font-size:clamp(16px,1.25vw,18px);line-height:1.6;color:var(--sub);text-wrap:pretty}
+.soft{color:var(--sub)}
+
+/* Liquid Glass. `.glass` sits on the background: translucent fill, bright top edge, soft lift. Add `.blur` only where content
+   scrolls underneath (navigation), because blurring a smooth gradient changes nothing and costs frames. */
+.glass{background:var(--glass);box-shadow:var(--edge),var(--lift);border-radius:var(--r-card)}
+.blur{background:var(--glass-strong);-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7)}
+/* The app's content card: flatter than glass, with a hairline. */
+.card{background:var(--card);box-shadow:inset 0 0 0 .8px var(--hair);border-radius:var(--r-card);padding:20px}
+
+/* The app's capsule button. `.pri` is the accent-tinted glass; `.lg` is the 40px size; `.ic` is a round icon button. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:32px;padding:0 14px;border:0;border-radius:99px;background:var(--glass);box-shadow:var(--edge),0 4px 12px -8px rgba(0,0,0,.35);color:var(--ink);font:500 13.5px/1 var(--sans);text-decoration:none;white-space:nowrap;transition:transform .22s var(--spring),background .2s,filter .2s}
+.btn:hover{background:var(--glass-press)}
+.btn:active{transform:scale(.94);filter:brightness(1.06)}
+.btn.pri{background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,0) 55%),var(--accent);color:var(--on-accent);font-weight:600}
+.btn.pri:hover{filter:brightness(1.07)}
+.btn.lg{min-height:40px;padding:0 18px;font-size:15px}
+.btn.ic{width:38px;min-height:38px;padding:0}
+.btn[disabled]{opacity:.45;cursor:default;transform:none}
+.btn svg{width:1.15em;height:1.15em;flex:none}
+
+/* The app's segmented switcher */
+.switch{display:inline-flex;gap:2px;padding:3px;border-radius:99px;background:var(--glass);box-shadow:var(--edge)}
+.switch button{border:0;background:none;border-radius:99px;height:28px;padding:0 14px;font:500 13px/1 var(--sans);color:var(--sub);white-space:nowrap;transition:background .28s var(--ease)}
+.switch button[aria-current],.switch button[aria-pressed="true"]{background:rgba(var(--ink-rgb),.1);color:var(--ink);font-weight:600}
+html[data-look="dark"] .switch button[aria-current],html[data-look="dark"] .switch button[aria-pressed="true"]{background:rgba(var(--ink-rgb),.17)}
+
+/* The app's section label, meter and field */
+.k{display:flex;align-items:center;gap:8px;font:600 13px/1.2 var(--sans);letter-spacing:.6px;text-transform:uppercase;color:var(--sub)}
+.k svg{width:16px;height:16px;flex:none}
+.meter{position:relative;height:6px;border-radius:99px;background:var(--track)}
+.meter>i{position:absolute;inset:0 auto 0 0;border-radius:99px;background:var(--accent);min-width:6px;transition:width .8s var(--ease)}
+.field{width:100%;min-height:32px;padding:7px 12px;border:0;border-radius:11px;background:rgba(255,255,255,.3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.45);outline:0;font:500 13.5px/1.3 var(--sans);color:var(--ink)}
+html[data-look="dark"] .field{background:rgba(0,0,0,.22);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.field::placeholder{color:var(--sub);opacity:1}
+.field:focus-visible{box-shadow:inset 0 0 0 1.5px var(--accent-text),0 0 0 4px rgba(var(--accent-rgb),.2);outline:0}
+.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* Theme swatches (the always-visible row under the preview) */
+.themes{display:flex;flex-wrap:wrap;gap:8px}
+.themes button{width:34px;height:34px;border:0;padding:0;border-radius:50%;background:var(--sw);box-shadow:inset 0 1px 1px rgba(255,255,255,.6),inset 0 0 0 1px rgba(255,255,255,.35),0 3px 10px -4px rgba(0,0,0,.4);transition:transform .22s var(--spring)}
+.themes button:hover{transform:scale(1.1)}
+.themes button[aria-pressed="true"]{outline:2px solid var(--ink);outline-offset:3px}
+.themes button:focus-visible{outline:3px solid var(--accent-text);outline-offset:3px}
+
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){
+  :root{--glass:rgba(255,255,255,.82);--glass-strong:#fff;--card:rgba(255,255,255,.82);--sub:var(--ink)!important}
+  html[data-look="dark"]{--glass:rgba(16,18,28,.88);--glass-strong:#10121c;--card:rgba(16,18,28,.8)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}

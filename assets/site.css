@@ -1,0 +1,203 @@
+/* PheraOS homepage. Loads after base.css. Website layout only: the app preview has its own styles.
+   Surfaces are the shared Liquid Glass parts; colours come from the theme variables. */
+
+/* Type. Headings stay well under the app's own sizes. */
+.h-hero{font-size:clamp(36px,4vw,54px);line-height:1.08}
+.h-sec{font-size:clamp(28px,2.8vw,38px)}
+.h-sub{font-size:19px}
+
+/* Sections */
+.sec{padding:clamp(64px,9vh,112px) 0}
+.sec-head{max-width:640px;margin-bottom:clamp(32px,5vh,56px)}
+.sec-head .lead,.day-head .lead{margin-top:14px}
+.k-line{margin-bottom:14px;font-size:12.5px;letter-spacing:.7px}
+
+/* Navigation: a floating glass capsule that stays at the top */
+.site-nav{position:sticky;top:0;z-index:40;padding:12px var(--gutter) 0}
+.cap{max-width:var(--max);margin:0 auto;height:60px;display:flex;align-items:center;gap:6px;padding:0 8px 0 16px;border-radius:99px}
+.brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-right:auto;font:600 16px/1 var(--sans);letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
+.brand img{display:block;width:28px;height:28px;flex:none}
+.links{display:flex;align-items:center;gap:2px;margin:0;padding:0;list-style:none}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:99px;font:500 15px/1 var(--sans);color:var(--sub);text-decoration:none;white-space:nowrap}
+.links a:hover{color:var(--ink);background:var(--well)}
+.beta{margin:0 8px 0 12px;font:500 14px/1 var(--sans);color:var(--sub);white-space:nowrap}
+.look-btn{position:relative;width:44px;height:44px;flex:none;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:var(--glass);box-shadow:var(--edge);color:var(--ink);transition:transform .22s var(--spring),background .2s}
+.look-btn:hover{background:var(--glass-press)}
+.look-btn:active{transform:scale(.92)}
+.look-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.look-btn .to-light{display:none}
+html[data-look="dark"] .look-btn .to-dark{display:none}
+html[data-look="dark"] .look-btn .to-light{display:block}
+
+/* Hero: headline left, the paragraph and actions right */
+.hero{padding:clamp(30px,5.4vh,60px) 0 clamp(24px,3.6vh,38px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:center}
+.hero h1{max-width:12ch}
+.hero-copy{max-width:58ch;justify-self:end}
+.hero-copy .lead{font-size:clamp(16px,1.25vw,17.5px)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.actions .btn{min-height:44px}
+
+/* Preview: the theme dock, then a window at most 1240px wide and about 74vh tall */
+.stage-sec{padding-top:0}
+.stage{position:relative;width:100%;max-width:1240px;height:clamp(560px,74vh,800px);margin:0 auto}
+.stage>*{width:100%;height:100%}
+.stage-note{max-width:78ch;margin:16px auto 0;text-align:center;font-size:14px;line-height:1.55;color:var(--sub);text-wrap:balance}
+
+.dock{max-width:1240px;margin:0 auto 16px;padding:8px 10px 8px 22px;border-radius:99px;display:grid;grid-template-columns:minmax(150px,1fr) auto minmax(150px,1fr);gap:8px 16px;align-items:center}
+.dock-title{font:600 14px/1.3 var(--sans)}
+.theme-name{display:block;font:500 14px/1.3 var(--sans);color:var(--accent-text)}
+.dock .switch{justify-self:end}
+.dock .switch button{height:38px;padding:0 16px;font-size:14px}
+.themes{display:flex;flex-wrap:wrap;gap:0 2px}
+.themes button{position:relative;width:44px;height:44px;margin:0;padding:0;border:0;border-radius:50%;background:none;box-shadow:none}
+.themes button:hover{transform:none}
+.themes button::before{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--sw);box-shadow:inset 0 1px 1px rgba(255,255,255,.6),inset 0 0 0 1px rgba(255,255,255,.35),0 3px 10px -4px rgba(0,0,0,.4);transition:transform .22s var(--spring)}
+.themes button:hover::before{transform:scale(1.12)}
+.themes button[aria-pressed="true"]{outline:0}
+.themes button[aria-pressed="true"]::after{content:"";position:absolute;inset:3px;border-radius:50%;border:2px solid var(--ink)}
+.themes button:focus-visible{outline:3px solid var(--accent-text);outline-offset:1px}
+
+/* Your day: a time rail with pieces of the app, alternating sides */
+.day-head{max-width:640px;margin-bottom:clamp(40px,7vh,72px)}
+.rail{position:relative;list-style:none;margin:0;padding:0;display:grid;gap:clamp(36px,4.6vw,60px)}
+.rail::before{content:"";position:absolute;left:5px;top:14px;bottom:14px;width:1px;background:var(--rule)}
+.moment{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2.4vw,32px);align-items:center;margin:0;padding-left:36px}
+.moment::before{content:"";position:absolute;left:0;top:50%;width:11px;height:11px;margin-top:-5.5px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--glass-strong)}
+.m1 .piece{grid-column:1 / span 7}   .m1 .note{grid-column:9 / span 4}
+.m2 .piece{grid-column:6 / span 7}   .m2 .note{grid-column:1 / span 4}
+.m3 .piece{grid-column:1 / span 5}   .m3 .note{grid-column:7 / span 5}
+.m4 .piece{grid-column:7 / span 6}   .m4 .note{grid-column:1 / span 5}
+.m5 .piece{grid-column:1 / span 6}   .m5 .note{grid-column:8 / span 5}
+
+.piece,.note{grid-row:1}
+.note{min-width:0}
+.time{margin:0 0 10px;font:600 13px/1.2 var(--sans);color:var(--sub);font-variant-numeric:tabular-nums}
+.time b{margin-right:8px;color:var(--accent-text);font-weight:600}
+.note h3{margin-bottom:8px}
+.note p{max-width:40ch;text-wrap:pretty}
+.more{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;font:600 15px/1 var(--sans);color:var(--accent-text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.more:hover{text-decoration-thickness:2px}
+
+/* Pieces of the app, drawn in glass. Numbers use the app's rounded face. */
+.piece{min-width:0;padding:clamp(16px,2vw,22px);border-radius:24px;font:400 14px/1.4 var(--sans);color:var(--ink)}
+.piece .k{margin-bottom:14px;font-size:12px;letter-spacing:.5px}
+.piece .lbl{display:block;margin:14px 0 6px;font:600 12.5px/1.3 var(--sans);color:var(--sub)}
+.piece .lbl:first-of-type{margin-top:0}
+
+.wk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.wk .d{min-width:0;padding:8px 6px;border-radius:16px}
+.wk .d.today{background:var(--card);box-shadow:inset 0 0 0 .8px var(--hair)}
+.wk .d b{display:block;margin:0 0 8px 3px;font:600 12px/1 var(--sans);color:var(--sub)}
+.wk .d.today b{color:var(--accent-text)}
+.ev{display:block;margin-bottom:6px;padding:7px 8px 8px;border-radius:12px;background:var(--well);font-size:12.5px;line-height:1.3;position:relative;padding-left:14px}
+.ev::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:3px;border-radius:3px;background:var(--t)}
+.ev time{display:block;margin-bottom:2px;font:600 11.5px/1.2 var(--sans);color:var(--pill-text,var(--accent-text));font-variant-numeric:tabular-nums}
+
+.due{list-style:none;margin:0;padding:0}
+.due li{display:grid;grid-template-columns:4px minmax(0,1fr) auto;gap:0 12px;align-items:center;padding:12px 0;border-top:1px solid var(--rule)}
+.due li:first-child{border-top:0;padding-top:2px}
+.due .bar{align-self:stretch;min-height:38px;border-radius:4px;background:var(--t)}
+.due .ttl{display:block;font:600 14.5px/1.3 var(--sans)}
+.due .meta{display:block;margin-top:2px;font-size:12.5px;line-height:1.4;color:var(--sub)}
+.due .when{font:600 13px/1 var(--sans);color:var(--sub);white-space:nowrap}
+.due .when.soon{color:var(--warn)}
+
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:0 12px;border-radius:99px;background:var(--glass);box-shadow:var(--edge);font:500 13px/1 var(--sans)}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--t)}
+.chip.on{background:rgba(var(--ink-rgb),.1);font-weight:600}
+.pm-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}
+.pm-foot .soft{font-size:13px}
+
+.gr{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr) auto;gap:6px 18px;align-items:center;padding:13px 0;border-top:1px solid var(--rule)}
+.gr:first-of-type{border-top:0;padding-top:4px}
+.gr .n b{display:block;font:600 14.5px/1.3 var(--sans)}
+.gr .n span{display:block;font-size:12.5px;line-height:1.4;color:var(--sub)}
+.gm{position:relative;height:8px;border-radius:99px;background:var(--track)}
+.gm i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--t)}
+.gm b{position:absolute;top:-5px;bottom:-5px;width:2px;margin-left:-1px;border-radius:2px;background:var(--ink)}
+.gr .pct{font:600 19px/1 var(--round);font-variant-numeric:tabular-nums;text-align:right}
+
+.st{display:flex;flex-wrap:wrap;gap:6px 30px;margin-bottom:16px}
+.st b{display:block;font:600 40px/1 var(--round);font-variant-numeric:tabular-nums}
+.st span{font-size:12.5px;color:var(--sub)}
+.fc{padding:20px 18px 22px;border-radius:20px;background:var(--card);box-shadow:inset 0 0 0 .8px var(--hair);text-align:center}
+.fc .lbl{display:block;margin:0;font:600 10.5px/1 var(--sans);letter-spacing:.6px;text-transform:uppercase;color:var(--sub)}
+.fc p{margin:10px auto 0;max-width:24ch;font:600 17px/1.35 var(--sans)}
+.fc .btn{margin-top:16px}
+
+/* Privacy: one composed glass panel */
+.panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,4vw,64px);align-items:center;padding:clamp(28px,4.5vw,60px);border-radius:32px}
+.panel .lead{margin-top:14px}
+.panel .more{margin-top:18px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;margin:0}
+.facts div{padding:18px 0;border-top:1px solid var(--rule)}
+.facts dt{font:600 15px/1.3 var(--sans)}
+.facts dd{margin:5px 0 0;font-size:14.5px;line-height:1.5;color:var(--sub)}
+
+/* Questions */
+.faq-wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px);align-items:start}
+.faq-title{position:sticky;top:96px}
+.faq{margin:0;padding:6px clamp(18px,2.6vw,30px);border-radius:28px}
+.faq details{border-top:1px solid var(--rule)}
+.faq details:first-child{border-top:0}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:60px;padding:14px 0;cursor:pointer;list-style:none;font:600 17px/1.35 var(--sans)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:14px;height:14px;background:linear-gradient(currentColor,currentColor) center/14px 1.6px no-repeat,linear-gradient(currentColor,currentColor) center/1.6px 14px no-repeat;transition:transform .3s var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{max-width:60ch;margin:0;padding:0 0 20px;color:var(--sub)}
+
+/* Closing and footer */
+.closing{padding:clamp(56px,10vh,104px) 0}
+.closing .wrap{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px 32px}
+.closing .lead{margin-top:12px}
+.foot{padding:24px 0 40px;font-size:14px;color:var(--sub)}
+.foot .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px}
+.foot nav{display:flex;flex-wrap:wrap;gap:0 4px}
+.foot nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;border-radius:99px;color:var(--sub);text-decoration:none}
+.foot nav a:hover{color:var(--ink);background:var(--well)}
+
+/* Motion: a quiet entrance and small reveals. Nothing is hidden unless JS is running and motion is allowed. */
+@media (prefers-reduced-motion:no-preference){
+  @keyframes rise{from{transform:translateY(12px)}to{transform:none}}
+  html.js .enter{animation:rise .7s var(--ease) both}
+  html.js .enter.d2{animation-delay:.12s}
+  html.js:not(.shown) [data-reveal]:not(.in){opacity:0;transform:translateY(16px)}
+  [data-reveal]{transition:opacity .45s var(--ease),transform .45s var(--ease)}
+}
+
+/* Below this width the 13 colours need a row of their own */
+@media (max-width:1100px){
+  .dock{grid-template-columns:minmax(0,1fr) auto;border-radius:26px;padding:12px 12px 8px 18px}
+  .themes{grid-column:1 / -1;grid-row:2;margin-left:-7px}
+}
+
+/* Narrow screens: one tidy nav row, stacked sections */
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr;align-items:start}
+  .hero h1{max-width:none}
+  .hero-copy{max-width:60ch;justify-self:start}
+  .beta{display:none}
+  .panel{grid-template-columns:1fr}
+  .faq-wrap{grid-template-columns:1fr}
+  .faq-title{position:static}
+}
+@media (max-width:760px){
+  .moment{grid-template-columns:minmax(0,1fr);row-gap:20px;padding-left:30px}
+  .moment::before{top:12px;margin-top:0}
+  .moment .piece,.moment .note{grid-column:1 / -1;grid-row:auto}
+  .rail{gap:56px}
+  .rail::before{top:12px}
+  .facts{grid-template-columns:1fr}
+}
+/* Phones: one row. Preview and Questions stay in the nav, the other links are on the page. */
+@media (max-width:640px){
+  .links li:nth-child(2),.links li:nth-child(3){display:none}
+  .themes{display:grid;grid-template-columns:repeat(7,1fr);justify-items:center;margin-inline:-7px}
+  .themes button{width:min(44px,100%)}
+  .links a{padding:0 9px}
+  .brand-name{display:none}
+  .cap{padding:0 8px 0 12px;gap:4px}
+  .wk{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}

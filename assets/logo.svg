@@ -1,6 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="PheraOS logo">
-  <rect x="1.5" y="1.5" width="197" height="197" rx="46" fill="#141414" stroke="#2A2A2A" stroke-width="3"/>
-  <path d="M80 150V52h30c18 0 30 11 30 27s-12 27-30 27H94" fill="none" stroke="#F5F5F5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
-  <g transform="rotate(-24 100 100)"><ellipse cx="100" cy="100" rx="80" ry="30" fill="none" stroke="#A855F7" stroke-width="7"/></g>
-  <circle cx="160" cy="70" r="7" fill="#F5F5F5"/>
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#24335C"/>
+      <stop offset="1" stop-color="#0B1022"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="40" y1="60" x2="160" y2="140" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8FE3FF"/>
+      <stop offset="1" stop-color="#B59CFF"/>
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" rx="46" fill="url(#tile)"/>
+  <path d="M80 150V52h30c18 0 30 11 30 27s-12 27-30 27H94" fill="none" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="rotate(-24 100 100)"><ellipse cx="100" cy="100" rx="80" ry="30" fill="none" stroke="url(#ring)" stroke-width="9"/></g>
+  <circle cx="160.4" cy="58.8" r="8" fill="#FFFFFF"/>
 </svg>

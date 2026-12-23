@@ -1,0 +1,82 @@
+/* Legal and accessibility pages: top bar, reading sheet, contents list, footer and print.
+   Colours and type come from base.css and theme.js. The sheet's two neutrals are the only fixed colours here,
+   because the sheet needs to be nearly opaque for comfortable reading. */
+:root{--sheet:rgba(255,255,255,.84)}
+html[data-look="dark"]{--sheet:rgba(18,20,32,.88)}
+
+/* Top bar: glass that stays at the top while the page scrolls */
+.top{position:sticky;top:0;z-index:20;padding-top:12px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;padding:4px 10px 4px 16px;border-radius:var(--r-card)}
+.brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;font:600 16px/1 var(--sans);text-decoration:none}
+.brand img{width:26px;height:26px}
+.bar nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:2px}
+.bar nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:99px;font:500 14.5px/1 var(--sans);color:var(--sub);text-decoration:none;transition:background .2s}
+.bar nav a:hover{background:var(--glass-press);color:var(--ink)}
+.bar nav a[aria-current="page"]{background:rgba(var(--ink-rgb),.1);color:var(--ink);font-weight:600}
+html[data-look="dark"] .bar nav a[aria-current="page"]{background:rgba(var(--ink-rgb),.17)}
+
+/* Layout: one reading sheet, with contents beside it on wide screens and above it on phones */
+.legal{padding-top:28px;padding-bottom:64px}
+@media (min-width:960px){
+  .legal{display:grid;grid-template-columns:200px minmax(0,68ch);gap:48px;justify-content:center;align-items:start}
+}
+
+.toc{margin:0 0 28px}
+.toc .k{margin:0 0 6px 12px}
+.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.toc a{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border-radius:var(--r-small);font:500 14.5px/1.3 var(--sans);color:var(--sub);text-decoration:none}
+.toc a:hover{background:var(--well);color:var(--ink)}
+.toc .n{min-width:1.3em;font-variant-numeric:tabular-nums}
+@media (min-width:960px){
+  .toc{margin:0;position:sticky;top:104px;max-height:calc(100vh - 128px);max-height:calc(100dvh - 128px);overflow:auto;padding-top:6px}
+}
+
+/* The reading sheet: about 68 characters of text, nearly opaque glass */
+.sheet{position:relative;background:var(--sheet);border-radius:var(--r-card);box-shadow:var(--edge),var(--lift);
+  padding:clamp(24px,5vw,56px);max-width:calc(68ch + 2*clamp(24px,5vw,56px));margin:0 auto}
+.sheet h1{font:400 clamp(30px,4.2vw,44px)/1.08 var(--serif);letter-spacing:-.018em;margin:14px 0 10px;text-wrap:balance}
+.sheet .k{margin:0}
+.sheet .updated{margin:0 0 24px;font-size:14.5px;color:var(--sub)}
+.sheet h2{font:400 22px/1.25 var(--serif);letter-spacing:-.008em;margin:44px 0 12px;scroll-margin-top:112px;text-wrap:balance}
+.sheet h2 .n{display:inline-block;min-width:1.6em;margin-right:6px;font:600 14px/1 var(--sans);color:var(--sub);font-variant-numeric:tabular-nums;vertical-align:.12em}
+.sheet h3{font:600 16px/1.35 var(--sans);margin:28px 0 8px;scroll-margin-top:112px}
+.sheet p,.sheet li{text-wrap:pretty}
+.sheet p{margin:0 0 14px}
+.sheet ul,.sheet ol{margin:0 0 14px;padding-left:1.3em}
+.sheet li{margin:0 0 8px}
+.sheet a{color:var(--accent-text);text-underline-offset:3px;text-decoration-thickness:1px}
+.sheet a:hover{text-decoration-thickness:2px}
+.sheet code{font:500 .92em ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--well);padding:1px 5px;border-radius:6px}
+
+/* "In brief" and notes */
+.brief{background:var(--well);border-radius:var(--r-small);padding:18px 20px 12px;margin:0 0 8px}
+.brief h2{margin:0 0 10px;font-size:20px}
+.brief ul{margin:0;padding-left:1.2em}
+.brief li{margin-bottom:6px}
+.note{background:var(--well);border-radius:var(--r-small);padding:14px 16px;margin:16px 0}
+.note p:last-child,.note ul:last-child{margin-bottom:0}
+
+/* Footer: the same links as before */
+.foot{padding:0 0 40px}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 20px;padding-top:20px;border-top:1px solid var(--rule);font-size:14.5px;color:var(--sub)}
+.foot nav{display:flex;flex-wrap:wrap;gap:2px}
+.foot nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:99px;color:var(--sub);text-decoration:none}
+.foot nav a:hover{color:var(--ink);background:var(--well)}
+
+@media (max-width:520px){
+  .bar{padding:4px 6px 4px 12px}
+  .bar nav a{padding:0 9px}
+}
+
+@media print{
+  html,body{background:#fff!important;color:#000!important}
+  body::before,.top,.toc,.skip,.foot{display:none!important}
+  .legal{display:block!important;padding:0!important}
+  .sheet{background:none!important;box-shadow:none!important;border-radius:0;padding:0!important;max-width:none!important;margin:0}
+  .sheet *{color:#000!important;background:none!important;box-shadow:none!important}
+  .sheet h1,.sheet h2,.sheet h3{break-after:avoid}
+  .sheet p,.sheet li{orphans:3;widows:3}
+  .sheet a{text-decoration:underline}
+  .sheet a[href^="http"]::after{content:" (" attr(href) ")";font-size:.9em}
+  .brief{box-shadow:inset 0 0 0 .5pt #000!important}
+}

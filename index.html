@@ -3,251 +3,440 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PheraOS — The student operating environment</title>
+<title>PheraOS: the student operating environment</title>
 <meta name="description" content="PheraOS is a calm, local-first study environment for Mac: plan your week, lock in with Phera Mode and review what you've learned. Currently in private beta.">
-<meta name="theme-color" content="#050505">
-<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#9CC4F2">
+<meta name="color-scheme" content="light">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>
+  document.documentElement.classList.add('js');
+  // If the page scripts have not started after a moment, show everything rather than hold it back.
+  setTimeout(function () { if (!document.documentElement.classList.contains('ready')) document.documentElement.classList.add('shown'); }, 2500);
+</script>
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/preview.css">
+<link rel="stylesheet" href="assets/preview-study.css">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/theme.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="nav" id="nav">
-  <div class="wrap">
-    <a class="brand" href="./" aria-label="PheraOS home"><img src="assets/logo.svg" alt="" width="26" height="26">PheraOS</a>
-    <ul>
+<header class="site-nav">
+  <nav class="cap glass blur" aria-label="Site">
+    <a class="brand" href="./" aria-label="PheraOS home"><img src="assets/logo.svg" alt="" width="28" height="28"><span class="brand-name">PheraOS</span></a>
+    <ul class="links">
       <li><a href="#preview">Preview</a></li>
-      <li><a href="#tools">Tools</a></li>
+      <li><a href="#day">Your day</a></li>
       <li><a href="#privacy">Privacy</a></li>
       <li><a href="#faq">Questions</a></li>
     </ul>
-    <span class="state"><i aria-hidden="true"></i>Private beta</span>
-  </div>
+    <span class="beta">Private beta</span>
+    <button type="button" class="look-btn" id="look-toggle" data-next="dark" aria-label="Switch to dark look">
+      <svg class="to-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      <svg class="to-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </nav>
 </header>
 
 <main id="main">
-  <section class="hero" id="hero" aria-labelledby="hero-title">
-    <div class="wrap">
-      <p class="label">The student operating environment</p>
-      <h1 id="hero-title"><span class="ln"><span>Study, without</span></span><span class="ln"><span style="--d:.12s"><em>the noise</em><span class="dot">.</span></span></span></h1>
-      <div class="intro">
-        <p class="body-l">PheraOS is a calm study environment for Mac. Plan your week, lock in with Phera Mode and review what you've learned in one place, with your work kept on your own device.</p>
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <h1 class="h-hero enter" id="hero-title">Study, without the noise.</h1>
+      <div class="hero-copy enter d2">
+        <p class="lead">PheraOS is a study app for Mac. It plans your week, helps you stay on one task with Phera Mode and brings back the flashcards you're about to forget. Your work stays on your device.</p>
         <div class="actions">
-          <a class="btn" href="#preview">Try the preview</a>
-          <a class="link quiet" href="#tools">See what's inside <span class="arr" aria-hidden="true">↓</span></a>
+          <a class="btn pri lg" href="#preview">Try the preview</a>
+          <a class="btn lg" href="#day">See a study day</a>
         </div>
-      </div>
-    </div>
-    <div class="meta">
-      <div class="wrap">
-        <div><b>Mac first</b>Windows in testing</div>
-        <div><b>Local-first</b>Your data stays on your device</div>
-        <div><b>Private beta</b>Not yet available to download</div>
-        <div><b>Offline</b>The core works without internet</div>
       </div>
     </div>
   </section>
 
-  <section class="sec" id="preview" aria-labelledby="preview-title">
+  <section class="stage-sec" id="preview" aria-labelledby="preview-title">
     <div class="wrap">
-      <div class="sec-head" data-reveal>
-        <p class="label"><b>01</b> &nbsp;Preview</p>
-        <h2 class="display" id="preview-title">Try it <em>here.</em></h2>
-        <p class="body-l">A small, working version of PheraOS, right in the page. Tick a task, start a session, flip a card.</p>
+      <h2 class="sr" id="preview-title">Interactive preview</h2>
+
+      <div class="dock glass" role="region" aria-labelledby="pick-title">
+        <p class="dock-title"><span id="pick-title">Pick a theme</span> <span class="theme-name" id="theme-name" aria-live="polite">Aurora Sapphire</span></p>
+        <div class="themes" id="themes" role="group" aria-label="Themes"></div>
+        <div class="switch" role="group" aria-label="Look">
+          <button type="button" data-look-set="light" aria-pressed="true">Light</button>
+          <button type="button" data-look-set="dark" aria-pressed="false">Dark</button>
+        </div>
       </div>
 
-      <!-- A simplified, working imitation of PheraOS, drawn in HTML and CSS. -->
       <div class="stage">
-        <div class="frame" id="frame">
-          <div class="mac" role="region" aria-label="Interactive preview of PheraOS" style="position:relative">
-            <div class="titlebar" aria-hidden="true"><span></span><span></span><span></span><em>PheraOS</em></div>
-            <div class="app">
-              <nav class="side" role="tablist" aria-label="Preview pages" aria-orientation="vertical">
-                <button role="tab" id="t-home" aria-controls="v-home" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg><span>Home</span></button>
-                <button role="tab" id="t-focus" aria-controls="v-focus" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg><span>Phera Mode</span></button>
-                <hr>
-                <button role="tab" id="t-plan" aria-controls="v-plan" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>Planner</span></button>
-                <button role="tab" id="t-study" aria-controls="v-study" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6c3-1 6-1 8 1 2-2 5-2 8-1v12c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 7v12"/></svg><span>Study</span></button>
-                <button role="tab" id="t-desk" aria-controls="v-desk" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 7h6M9 12h1M14 12h1M9 16h1M14 16h1"/></svg><span>Desk</span></button>
-              </nav>
+<div class="pv-app" id="preview-app" role="region" aria-label="Interactive preview of PheraOS">
+  <aside class="pv-side" aria-label="Sidebar">
+    <div class="pv-lights" aria-hidden="true"><i></i><i></i><i></i></div>
+    <nav class="pv-side-list" aria-label="PheraOS pages"></nav>
+    <div class="pv-side-foot">
+      <button type="button" class="pv-row pv-collapse" data-collapse aria-label="Collapse sidebar" aria-expanded="true" title="Collapse sidebar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sidebar"/></svg></button>
+      <button type="button" class="pv-row" data-settings title="Settings"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gear"/></svg><span>Settings</span></button>
+    </div>
+  </aside>
 
-              <div class="view" role="tabpanel" id="v-home" aria-labelledby="t-home">
-                <div class="hero-card">
-                  <div>
-                    <div class="date" id="p-date">Today</div>
-                    <h3 id="p-greet">Good evening</h3>
-                    <div class="small" id="p-summary">3 tasks today</div>
-                    <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap">
-                      <button class="mini-btn go" type="button" data-go="focus">Start focus</button>
-                      <button class="mini-btn" type="button" data-go="plan">Plan tomorrow</button>
-                    </div>
-                  </div>
-                  <div class="card lvl">
-                    <div class="lvl-top"><b id="p-level" style="font-weight:500">Level 1</b><span class="small">Initiate</span></div>
-                    <div class="bar" role="progressbar" aria-label="Experience" aria-valuemin="0" aria-valuemax="100" aria-valuenow="10" id="p-bar"><i></i></div>
-                    <div class="small" style="margin-top:8px" id="p-exp">10 / 100 EXP</div>
-                  </div>
-                </div>
-                <div class="grid">
-                  <div class="card">
-                    <div class="k">Today's tasks</div>
-                    <ul class="tasks">
-                      <li><label><input type="checkbox"><span>Chemistry: finish practice set 4</span></label></li>
-                      <li><label><input type="checkbox"><span>Read English novel, chapter 7</span></label></li>
-                      <li><label><input type="checkbox"><span>Maths: review integration notes</span></label></li>
-                    </ul>
-                  </div>
-                  <div class="card">
-                    <div class="k">Study</div>
-                    <div class="big" id="p-due">12</div>
-                    <div class="small">cards due today</div>
-                    <div style="margin-top:14px"><button class="mini-btn" type="button" data-go="study">Open Study</button></div>
-                  </div>
-                </div>
-                <div class="grid three">
-                  <div class="card"><div class="k">Up next</div><div style="margin-top:8px">Chemistry assessment</div><div class="small">Due Friday, 9:00 am</div></div>
-                  <div class="card"><div class="k">Streak</div><div class="big">4 days</div></div>
-                  <div class="card"><div class="k">Lock In</div><div class="big">1 h 15 m</div><div class="small">focused this week</div></div>
-                </div>
-              </div>
+  <div class="pv-main">
+    <div class="pv-switch switch" role="group" aria-label="Pages in this section" hidden></div>
+    <div class="pv-view" tabindex="0" aria-label="Preview page">
+      <section data-page="Today" class="pv-page" aria-label="Today"></section>
+      <section data-page="Phera Mode" class="pv-page" aria-label="Phera Mode"></section>
+      <section data-page="My Week" class="pv-page" aria-label="My Week"></section>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C5 10.5 10 5 19.5 4.5 19.5 14 14 19 5 19Z"/><path d="M5 19 13.5 10.5"/></g></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3.5h5M10.5 3.5v6.2L5.6 18.1A1.8 1.8 0 0 0 7.2 20.6h9.6a1.8 1.8 0 0 0 1.6-2.5l-4.9-8.4V3.5"/><path d="M7.7 15h8.6"/></g></symbol>
+    <symbol id="i-fx" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 4.5c-2.4 0-3 1.5-3 4V19.5M8.5 11h5"/><path d="M16.2 9.5c.9.9 1.4 1.8 1.4 2.9s-.5 2-1.4 2.9"/><path d="M18.9 9.5c-.4.6-.6 1.2-.6 2.9s.2 2.3.6 2.9"/></g></symbol>
+    <symbol id="i-museum" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 4l9 5.5"/><path d="M4.5 10.5v7.5M9 10.5v7.5M15 10.5v7.5M19.5 10.5v7.5"/><path d="M3 19.5h18M3 9.5h18"/></g></symbol>
 
-              <div class="view" role="tabpanel" id="v-focus" aria-labelledby="t-focus" hidden>
-                <div class="focus">
-                  <div class="k">Phera Mode</div>
-                  <label class="sr" for="p-goal">Focus goal</label>
-                  <input class="goal" id="p-goal" placeholder="One goal for this session" maxlength="60">
-                  <div class="seg" role="group" aria-label="Session length">
-                    <button type="button" aria-pressed="true" data-min="25">25 min</button>
-                    <button type="button" aria-pressed="false" data-min="50">50 min</button>
-                    <button type="button" aria-pressed="false" data-min="90">90 min</button>
-                  </div>
-                  <div class="ring">
-                    <svg width="220" height="220" viewBox="0 0 230 230" aria-hidden="true">
-                      <circle cx="115" cy="115" r="100" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="3"/>
-                      <circle id="p-arc" cx="115" cy="115" r="100" fill="none" stroke="#A855F7" stroke-width="3" stroke-linecap="round" stroke-dasharray="628.3" stroke-dashoffset="0"/>
-                    </svg>
-                    <div class="t" id="p-time">25:00</div>
-                  </div>
-                  <div style="display:flex;gap:8px">
-                    <button class="mini-btn go" type="button" id="p-start">Start session</button>
-                    <button class="mini-btn" type="button" id="p-reset">Reset</button>
-                  </div>
-                  <div class="small">In this preview, one second counts as one minute.</div>
-                </div>
-              </div>
+    <symbol id="i-s-exam" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4.5" width="14" height="16.5" rx="2.2"/><rect x="9" y="2.5" width="6" height="4" rx="1.2"/><path d="M8.5 11.5h7M8.5 15.5h4.2"/></g></symbol>
+    <symbol id="i-s-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7.5L19 7.5V20a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14.5 3v4.5H19M9 12.5h6M9 16h6"/></g></symbol>
+    <symbol id="i-s-refresh" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4h-4"/></g></symbol>
+    <symbol id="i-s-seal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l2.2 1.6 2.7-.1.8 2.6 2.2 1.6-1 2.6 1 2.6-2.2 1.6-.8 2.6-2.7-.1L12 20.8l-2.2-1.6-2.7.1-.8-2.6-2.2-1.6 1-2.6-1-2.6 2.2-1.6.8-2.6 2.7.1Z"/><path d="M9 12.2l2 2 4-4.2"/></g></symbol>
+    <symbol id="i-s-up" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5.5M6.5 11 12 5.5l5.5 5.5"/></g></symbol>
+    <symbol id="i-s-down" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v13.5M6.5 13 12 18.5l5.5-5.5"/></g></symbol>
+    <symbol id="i-s-chev-left" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6 8.5 12l6 6"/></g></symbol>
+    <symbol id="i-s-chev-right" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></g></symbol>
+    <symbol id="i-s-minus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5.5 12h13"/></g></symbol>
+    <symbol id="i-s-palette" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2a8.8 8.8 0 0 0 0 17.6c1.3 0 1.9-.9 1.9-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8h2a4.5 4.5 0 0 0 4.5-4.5c0-4.4-4-7.1-9.2-7.1Z"/></g><g fill="currentColor"><circle cx="7.5" cy="11" r="1.1"/><circle cx="10" cy="7.3" r="1.1"/><circle cx="14.6" cy="7.6" r="1.1"/></g></symbol>
+    <symbol id="i-s-rosette" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9.5" r="5.5"/><path d="M8.6 13.6 7.2 21l4.8-2.4 4.8 2.4-1.4-7.4"/></g></symbol>
+    <symbol id="i-s-timeline" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h9M4 12h16M4 17.5h6"/></g><g fill="currentColor"><circle cx="16.5" cy="6.5" r="1.4"/><circle cx="8" cy="17.5" r="1.4"/></g></symbol>
+    <symbol id="i-s-workload" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V13M10 20V7M15 20v-9M20 20v-5"/></g></symbol>
+    <symbol id="i-s-books" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="5" height="16" rx="1.2"/><rect x="9.5" y="4" width="5" height="16" rx="1.2"/><path d="M17 5.5 20.5 18.5"/></g></symbol>
+    <symbol id="i-s-mountain" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19.5 9.5 9l4 6 2.5-3.5 5 8Z"/></g></symbol>
+    <symbol id="i-s-medal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14.5" r="5.5"/><path d="m8.5 9.5-2.5-6h4l2 3.6 2-3.6h4l-2.5 6"/></g></symbol>
+    <symbol id="i-s-sprout" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5V11"/><path d="M12 11.5C12 7.5 14.8 5 19 5c0 4.2-2.8 6.5-7 6.5Z"/><path d="M12 14.5c0-3.2-2.2-5.3-5.5-5.3 0 3.3 2.2 5.3 5.5 5.3Z"/></g></symbol>
+    <symbol id="i-s-target" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".9"/></g></symbol>
+    <symbol id="i-s-hourglass" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3h11M6.5 21h11"/><path d="M8 3c0 5 8 5.5 8 9s-8 4-8 9M16 3c0 5-8 5.5-8 9s8 4 8 9"/></g></symbol>
+    <symbol id="i-s-cards" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7.5V6a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-1.5"/><rect x="3.5" y="7.5" width="12" height="13" rx="2"/></g></symbol>
+    <symbol id="i-s-stack" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 20.5 8 12 12.5 3.5 8Z"/><path d="M3.5 12.5 12 17l8.5-4.5"/><path d="M3.5 16.8 12 21.3l8.5-4.5"/></g></symbol>
+    <symbol id="i-s-flag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 21V4"/><path d="M5.5 4.5h12.5l-2.3 4 2.3 4H5.5"/></g></symbol>
+    <symbol id="i-s-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-6.1-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.9 12 21 12 21Z"/><circle cx="12" cy="9.8" r="2.2"/></g></symbol>
+  </defs>
+</svg>
 
-              <div class="view" role="tabpanel" id="v-plan" aria-labelledby="t-plan" hidden>
-                <div class="k">This week</div>
-                <div class="week">
-                  <div class="day"><h4>Monday</h4><div class="blk"><b>Chemistry</b>4:00 – 5:00 pm</div><div class="blk"><b>Flashcards</b>15 min</div></div>
-                  <div class="day"><h4>Tuesday</h4><div class="blk"><b>English essay</b>Draft intro</div><div class="blk c4"><b>Maths test</b>Period 3</div></div>
-                  <div class="day"><h4>Wednesday</h4><div class="blk"><b>Physics</b>Past paper</div></div>
-                  <div class="day"><h4>Thursday</h4><div class="blk"><b>History</b>Source analysis</div><div class="blk"><b>Flashcards</b>15 min</div></div>
-                  <div class="day"><h4>Friday</h4><div class="blk c4"><b>Chem assessment</b>Due 9 am</div></div>
-                </div>
-              </div>
+<section class="pv-page ps-page ps-subjects" data-page="Subjects" aria-labelledby="ps-h-subjects" hidden>
+  <header class="pv-head">
+    <div class="ps-titleblock">
+      <h3 class="pv-title ps-title" id="ps-h-subjects">Subjects</h3>
+      <p class="soft">2026 · Summer session</p>
+    </div>
+    <div class="pv-actions">
+      <button type="button" class="btn" data-toast="Catch-up planning is in the app, not this preview."><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg>I'm behind</button>
+      <button type="button" class="btn" data-toast="Periods are in the app, not this preview."><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-calendar"/></svg>Semester</button>
+      <button type="button" class="btn pri" data-toast="Adding subjects is in the app, not this preview."><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg>New subject</button>
+    </div>
+  </header>
+  <div class="ps-body" data-body></div>
+</section>
 
-              <div class="view" role="tabpanel" id="v-study" aria-labelledby="t-study" hidden>
-                <div class="k">Study · Chemistry</div>
-                <div class="flash card" id="p-card" role="button" tabindex="0" aria-label="Flashcard. Press to flip.">
-                  <div class="in">
-                    <div class="face front" id="p-q">What is Avogadro's constant?</div>
-                    <div class="face back" id="p-a">6.022 × 10²³ particles per mole</div>
-                  </div>
-                </div>
-                <div class="study-actions">
-                  <button class="mini-btn" type="button" data-rate="again">Again</button>
-                  <button class="mini-btn go" type="button" data-rate="good">Good</button>
-                </div>
-                <p class="small" style="text-align:center">Click the card, or press Space, to see the answer.</p>
-              </div>
+<section class="pv-page ps-page ps-study" data-page="Study" aria-labelledby="ps-h-study" hidden>
+  <h3 class="pv-title ps-title" id="ps-h-study">Study</h3>
+  <div class="ps-tiles">
+    <div class="ps-tile card"><span class="ps-tile-k"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-s-refresh"/></svg>Due</span><b class="pv-num ps-num" data-stat="due">0</b></div>
+    <div class="ps-tile card"><span class="ps-tile-k"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sparkles"/></svg>New</span><b class="pv-num ps-num" data-stat="new">0</b></div>
+    <div class="ps-tile card"><span class="ps-tile-k"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-s-seal"/></svg>Reviewed today</span><b class="pv-num ps-num" data-stat="reviewed">0</b></div>
+    <button type="button" class="btn ps-lib" data-toast="Library is in the app, not this preview."><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-s-books"/></svg>Library &amp; sources</button>
+  </div>
+  <div class="pv-chips" role="group" aria-label="Filter by subject" data-chips></div>
+  <div class="ps-session" data-session aria-live="polite"></div>
+</section>
 
-              <div class="view" role="tabpanel" id="v-desk" aria-labelledby="t-desk" hidden>
-                <div class="k">Desk · Calculator</div>
-                <div class="calc">
-                  <div class="screen"><div class="ex" id="c-ex" aria-live="polite"></div><div class="res" id="c-res">0</div></div>
-                  <div class="keys" id="c-keys">
-                    <button type="button" data-k="(">(</button><button type="button" data-k=")">)</button><button type="button" data-k="del" aria-label="Delete">DEL</button><button type="button" data-k="ac" aria-label="Clear all">AC</button>
-                    <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" class="op" data-k="÷" aria-label="Divide">÷</button>
-                    <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" class="op" data-k="×" aria-label="Multiply">×</button>
-                    <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" class="op" data-k="−" aria-label="Minus">−</button>
-                    <button type="button" data-k="0">0</button><button type="button" data-k=".">.</button><button type="button" class="eq" data-k="=" aria-label="Equals">=</button><button type="button" class="op" data-k="+" aria-label="Plus">+</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="toast" id="p-toast" role="status" aria-live="polite"></div>
-          </div>
-        </div>
-        <div class="hint"><span><b>Interactive.</b> Use the sidebar, or the arrow keys, to move between pages.</span><span>A simplified preview. The app itself may differ.</span></div>
+<section class="pv-page ps-page ps-grades" data-page="Grades" aria-labelledby="ps-h-grades" hidden>
+  <header class="pv-head">
+    <div class="ps-titleblock">
+      <h3 class="pv-title ps-title" id="ps-h-grades">Grades</h3>
+      <p class="soft">Estimates from the marks you've entered</p>
+    </div>
+    <div class="pv-actions">
+      <span class="ps-scale"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ruler"/></svg>Percentage only</span>
+      <button type="button" class="btn" data-mark-toggle aria-expanded="false" aria-controls="ps-mark-form"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg>Enter a mark</button>
+    </div>
+  </header>
+  <form class="card ps-form" id="ps-mark-form" data-mark-form hidden novalidate>
+    <h4 class="k">Enter a mark</h4>
+    <div class="ps-form-grid">
+      <label class="pv-fld"><span class="pv-lbl">Subject</span><select class="field" name="subject" data-mark-subject></select></label>
+      <label class="pv-fld"><span class="pv-lbl">Title</span><input class="field" name="title" maxlength="80" placeholder="Quiz 3" required></label>
+      <label class="pv-fld"><span class="pv-lbl">Mark, %</span><input class="field" name="mark" type="number" inputmode="decimal" min="0" max="100" step="0.5" placeholder="75" required></label>
+      <label class="pv-fld"><span class="pv-lbl">Weight, % of the subject</span><input class="field" name="weight" type="number" inputmode="decimal" min="0.5" max="100" step="0.5" value="10" required></label>
+    </div>
+    <p class="pv-err" data-mark-error role="alert"></p>
+    <div class="pv-actions">
+      <button type="button" class="btn" data-mark-cancel>Cancel</button>
+      <button type="submit" class="btn pri">Save mark</button>
+    </div>
+  </form>
+  <div class="ps-body" data-body></div>
+</section>
+
+<section class="pv-page ps-page ps-me" data-page="Me" aria-labelledby="ps-h-me" hidden>
+  <h3 class="pv-title ps-title" id="ps-h-me">Me</h3>
+  <div class="ps-body" data-body></div>
+</section>
+      <div class="pv-empty" hidden></div>
+    </div>
+  </div>
+
+  <div class="pv-toast" role="status" aria-live="polite"></div>
+
+  <svg class="pv-sprite" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+    <symbol id="i-house" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20h-5.5v-5.5h-5V20H4z"/></symbol>
+    <symbol id="i-scope" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2.5 9.5 12 5l9.5 4.5L12 14z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/><path d="M21.5 9.5V15"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/></symbol>
+    <symbol id="i-ruler" viewBox="0 0 24 24"><rect x="4" y="3.5" width="5" height="17" rx="1.2"/><rect x="14" y="5.5" width="6" height="15" rx="1.2"/><path d="M4 8h5M14 9.5h6"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.6-3 2.7-4.8 5.5-4.8s4.9 1.8 5.5 4.8"/><circle cx="16.5" cy="9" r="2.6"/><path d="M16.5 14.4c2.3.2 3.8 1.8 4.2 4.4"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="M8 8.5h8M8 12h8M8 15.5h5"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3.5l1.6 4.4 4.4 1.6-4.4 1.6L12 15.5l-1.6-4.4L6 9.5l4.4-1.6z"/><path d="M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3.5 17.5 9 12l3.5 3.5 7.5-8"/><path d="M15.5 7.5H20v4.5"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.8l1.4 2.5 2.8-.6.6 2.8 2.5 1.4-1.4 2.5 1.4 2.5-2.5 1.4-.6 2.8-2.8-.6L12 21.2l-1.4-2.5-2.8.6-.6-2.8-2.5-1.4 1.4-2.5-1.4-2.5 2.5-1.4.6-2.8 2.8.6z"/></symbol>
+    <symbol id="i-sidebar" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M9.5 4.5v15"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5.5" width="3.8" height="13" rx="1" fill="currentColor" stroke="none"/><rect x="13.7" y="5.5" width="3.8" height="13" rx="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+    <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6.5 19 12l-5.5 5.5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-plus-c" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19.5 7"/></symbol>
+    <symbol id="i-check-c" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="currentColor" stroke="none"/><path d="M7.6 12.4 10.7 15.5 16.5 9.4" style="stroke:var(--on-accent,#fff)"/></symbol>
+    <symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c.6 3.4 4.8 5.2 4.8 9.6a4.8 4.8 0 0 1-9.6 0c0-1.8.8-3.2 2-4.4.2 1.6 1 2.6 2 2.9C10.9 7.4 11.3 5.4 12 3z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/><path d="M8.2 8.2a5.4 5.4 0 0 0 0 7.6M15.8 8.2a5.4 5.4 0 0 1 0 7.6M5.4 5.4a9.6 9.6 0 0 0 0 13.2M18.6 5.4a9.6 9.6 0 0 1 0 13.2"/></symbol>
+    <symbol id="i-checklist" viewBox="0 0 24 24"><path d="M10 7.5h9.5M10 12h9.5M10 16.5h9.5"/><path d="M3.5 7 5 8.5 7.5 6M3.5 16.5 5 18l2.5-2.5"/></symbol>
+    <symbol id="i-chev-ud" viewBox="0 0 24 24"><path d="M7.5 9.5 12 5l4.5 4.5M7.5 14.5 12 19l4.5-4.5"/></symbol>
+    <symbol id="i-chev-d" viewBox="0 0 24 24"><path d="M6.5 9.5 12 15l5.5-5.5"/></symbol>
+    <symbol id="i-chev-u" viewBox="0 0 24 24"><path d="M6.5 14.5 12 9l5.5 5.5"/></symbol>
+    <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="M14.5 6.5 9 12l5.5 5.5"/></symbol>
+    <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="M9.5 6.5 15 12l-5.5 5.5"/></symbol>
+    <symbol id="i-signature" viewBox="0 0 24 24"><path d="M3.5 17c2-3 3.2-6.5 3.6-9.5.2-1.6 1-2 1.6-.4.6 1.6-.4 4-.6 5.4 1.4-1.8 2.5-3 3.6-3.1.9 0 .4 2-.2 3.4 1.6-1.1 2.8-1.6 3.6-1.2M13.5 19.5h7"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v3.5H8"/><path d="M12 8.5V12l2.5 1.8"/></symbol>
+    <symbol id="i-tray" viewBox="0 0 24 24"><path d="M4 13.5 6.5 5.5h11L20 13.5V18a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18z"/><path d="M4 13.5h4.5l1 2h5l1-2H20"/></symbol>
+    <symbol id="i-tray-in" viewBox="0 0 24 24"><path d="M4 13.5 6.5 5.5h11L20 13.5V18a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18z"/><path d="M4 13.5h4.5l1 2h5l1-2H20M12 8v5M10 11l2 2 2-2"/></symbol>
+    <symbol id="i-xmark" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+    <symbol id="i-octagon" viewBox="0 0 24 24"><path d="M8.5 3.5h7l5 5v7l-5 5h-7l-5-5v-7z"/><path d="M9 9l6 6M15 9l-6 6"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 7h11M9 12h11M9 17h11"/><path d="M4.5 7h.01M4.5 12h.01M4.5 17h.01" style="stroke-width:2.6"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-seal" viewBox="0 0 24 24"><path d="M12 3l2.2 1.7 2.7-.2 1 2.5 2.3 1.4-.6 2.7 1.1 2.4-2.2 1.7-.3 2.7-2.7.4L12 21l-2.1-1.4-2.6-.4-.3-2.7-2.2-1.7 1.1-2.4-.6-2.7 2.3-1.4 1-2.5 2.7.2z"/><path d="M8.8 12.2 11 14.4l4.4-4.4"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M5 19l1-4L16 5l3 3L9 18z"/><path d="M14.5 6.5l3 3"/></symbol>
+    <symbol id="i-rings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 21 19H3z"/><path d="M12 10v4M12 16.5v.5"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5.5 12h13"/></symbol>
+  </svg>
+</div>
       </div>
+      <p class="stage-note">These are PheraOS's own themes, and picking one changes this whole page. The preview is a simplified version of the app with sample data, so the app itself may differ.</p>
     </div>
   </section>
 
-  <section class="sec" id="tools" aria-labelledby="tools-title">
+  <section class="sec" id="day" aria-labelledby="day-title">
     <div class="wrap">
-      <div class="sec-head" data-reveal>
-        <p class="label"><b>02</b> &nbsp;Tools</p>
-        <h2 class="display" id="tools-title">Six tools for <em>the study day.</em></h2>
-        <p class="body-l">One app for the whole day, from planning the week to the last flashcard at night.</p>
+      <div class="day-head" data-reveal>
+        <p class="k k-line">Your day</p>
+        <h2 class="h-sec" id="day-title">A study day, from morning to night</h2>
+        <p class="lead">Where PheraOS fits into an ordinary day, and the part of the app you'd have open at the time.</p>
       </div>
-      <ol class="index">
-        <li data-reveal><span class="n">i.</span><h3>Phera Mode</h3><p>Pick one subject and one goal, then start the timer. Phera Mode keeps distractions out of the way and never locks your Mac.</p></li>
-        <li data-reveal><span class="n">ii.</span><h3>Planner</h3><p>Your week, your assessments and your study blocks in one view.</p></li>
-        <li data-reveal><span class="n">iii.</span><h3>Study</h3><p>Flashcards that come back when they're due, so revision goes to what you're about to forget.</p></li>
-        <li data-reveal><span class="n">iv.</span><h3>Desk</h3><p>A scientific calculator with equation solving, unit conversion, a grade calculator and timers, built in.</p></li>
-        <li data-reveal><span class="n">v.</span><h3>Progress</h3><p>Earn EXP for finished sessions and tasks, keep a streak and level up as you go.</p></li>
-        <li data-reveal><span class="n">vi.</span><h3>Phera Intelligence</h3><p>Optional AI help for planning and studying. You choose the provider, including ones that run entirely on your Mac.</p></li>
+
+      <ol class="rail">
+        <li class="moment m1" data-reveal>
+          <div class="piece glass">
+            <p class="k">This week</p>
+            <div class="wk">
+              <div class="d"><b>Mon</b>
+                <span class="ev" style="--t:#34C77B"><time>09:00</time>Biology lecture</span>
+                <span class="ev" style="--t:var(--sub)"><time>14:00</time>Study group</span></div>
+              <div class="d"><b>Tue</b>
+                <span class="ev" style="--t:#4C8DFF"><time>11:00</time>Mathematics tutorial</span></div>
+              <div class="d today"><b>Wed</b>
+                <span class="ev" style="--t:#34C77B"><time>10:00</time>Biology lab</span>
+                <span class="ev" style="--t:#FF9F45"><time>19:30</time>Essay planning</span></div>
+              <div class="d"><b>Thu</b>
+                <span class="ev" style="--t:#4C8DFF"><time>09:00</time>Mathematics lecture</span>
+                <span class="ev" style="--t:#A56BFF"><time>13:00</time>Chemistry practical</span></div>
+              <div class="d"><b>Fri</b>
+                <span class="ev" style="--t:#FF9F45"><time>10:00</time>History seminar</span></div>
+            </div>
+          </div>
+          <div class="note">
+            <p class="time"><b>7:40 am</b>Before class</p>
+            <h3 class="h-sub">The week at a glance</h3>
+            <p class="soft">Open My Week before the first bell. Lectures, labs and study groups sit on the days they fall.</p>
+            <a class="more" href="#preview" data-open="My Week">Open My Week</a>
+          </div>
+        </li>
+
+        <li class="moment m2" data-reveal>
+          <div class="piece glass">
+            <p class="k">Coming up</p>
+            <ul class="due">
+              <li><i class="bar" style="--t:#4C8DFF" aria-hidden="true"></i>
+                <div><span class="ttl">Problem set 4</span><span class="meta">Mathematics · Assignment · 10%</span></div>
+                <span class="when soon">Tomorrow</span></li>
+              <li><i class="bar" style="--t:#34C77B" aria-hidden="true"></i>
+                <div><span class="ttl">Enzyme lab report</span><span class="meta">Biology · Report · 20%</span></div>
+                <span class="when">In 3 days</span></li>
+              <li><i class="bar" style="--t:#A56BFF" aria-hidden="true"></i>
+                <div><span class="ttl">Titration practical</span><span class="meta">Chemistry · Practical · 20%</span></div>
+                <span class="when">In 5 days</span></li>
+            </ul>
+          </div>
+          <div class="note">
+            <p class="time"><b>11:20 am</b>Between classes</p>
+            <h3 class="h-sub">Check what's due</h3>
+            <p class="soft">Subjects lists each assessment with its weight and date, so the next deadline is easy to see.</p>
+            <a class="more" href="#preview" data-open="Subjects">Open Subjects</a>
+          </div>
+        </li>
+
+        <li class="moment m3" data-reveal>
+          <div class="piece glass">
+            <p class="k">Phera Mode</p>
+            <span class="lbl">What will you work on?</span>
+            <div class="field">Questions 1 to 5 on enzymes</div>
+            <span class="lbl">Subject</span>
+            <div class="chips">
+              <span class="chip on"><i style="--t:#34C77B" aria-hidden="true"></i>Biology</span>
+              <span class="chip"><i style="--t:#A56BFF" aria-hidden="true"></i>Chemistry</span>
+              <span class="chip"><i style="--t:#4C8DFF" aria-hidden="true"></i>Mathematics</span>
+            </div>
+            <div class="pm-foot">
+              <span class="soft">Length: 50 minutes</span>
+              <a class="btn pri" href="#preview" data-open="Phera Mode">Enter Phera Mode</a>
+            </div>
+          </div>
+          <div class="note">
+            <p class="time"><b>4:15 pm</b>After school</p>
+            <h3 class="h-sub">One subject, one goal</h3>
+            <p class="soft">Choose a subject and write one goal, then start Phera Mode. It keeps distractions out of the way and never locks your Mac.</p>
+            <a class="more" href="#preview" data-open="Phera Mode">Open Phera Mode</a>
+          </div>
+        </li>
+
+        <li class="moment m4" data-reveal>
+          <div class="piece glass">
+            <p class="k">Subjects</p>
+            <div class="gr">
+              <div class="n"><b>Biology</b><span>Needs 79.3% on the rest for 80%</span></div>
+              <div class="gm" style="--t:#34C77B"><i style="width:84%"></i><b style="left:80%"></b></div>
+              <div class="pct">84%</div>
+            </div>
+            <div class="gr">
+              <div class="n"><b>Chemistry</b><span>Needs 72.4% on the rest for 72%</span></div>
+              <div class="gm" style="--t:#A56BFF"><i style="width:68%"></i><b style="left:72%"></b></div>
+              <div class="pct">68%</div>
+            </div>
+          </div>
+          <div class="note">
+            <p class="time"><b>7:00 pm</b>Marks back</p>
+            <h3 class="h-sub">See what's left to earn</h3>
+            <p class="soft">Grades shows where each subject stands, and what you need on the rest to reach your target.</p>
+            <a class="more" href="#preview" data-open="Grades">Open Grades</a>
+          </div>
+        </li>
+
+        <li class="moment m5" data-reveal>
+          <div class="piece glass">
+            <p class="k">Study</p>
+            <div class="st">
+              <div><b>12</b><span>cards due</span></div>
+              <div><b>6</b><span>new</span></div>
+            </div>
+            <div class="fc">
+              <span class="lbl">Question</span>
+              <p>What does ATP synthase make?</p>
+              <a class="btn pri" href="#preview" data-open="Study">Show answer</a>
+            </div>
+          </div>
+          <div class="note">
+            <p class="time"><b>10:00 pm</b>Before bed</p>
+            <h3 class="h-sub">Ten minutes of cards that are due</h3>
+            <p class="soft">Study brings back only the flashcards you're about to forget. Show the answer, then rate how well you knew it.</p>
+            <a class="more" href="#preview" data-open="Study">Open Study</a>
+          </div>
+        </li>
       </ol>
     </div>
   </section>
 
   <section class="sec" id="privacy" aria-labelledby="privacy-title">
-    <div class="statement">
-      <div class="wrap">
-        <p class="label"><b>03</b> &nbsp;Privacy</p>
-        <h2 id="privacy-title" data-reveal>Your work stays <em>on your Mac.</em></h2>
-        <p class="body-l" data-reveal>PheraOS keeps your notes, tasks and study history on your Mac. There's no account to make and no feed to scroll.</p>
-        <ul class="facts">
-          <li data-reveal><span>a</span>Your data is stored on your own device.</li>
-          <li data-reveal style="--d:.08s"><span>b</span>AI is off until you turn it on, and uses only the provider you pick.</li>
-          <li data-reveal><span>c</span>No ads, and no selling of your information.</li>
-          <li data-reveal style="--d:.08s"><span>d</span>This website uses no cookies, analytics or trackers.</li>
-        </ul>
+    <div class="wrap">
+      <div class="panel glass" data-reveal>
+        <div>
+          <p class="k k-line">Privacy</p>
+          <h2 class="h-sec" id="privacy-title">Your work stays on your Mac.</h2>
+          <p class="lead">PheraOS keeps your tasks, notes and study history on your device. The parts that need the internet are optional, and you choose them.</p>
+          <a class="more" href="privacy.html">Read the privacy policy</a>
+        </div>
+        <dl class="facts">
+          <div><dt>Stored on your device</dt><dd>Your tasks, notes and study history are kept on your Mac.</dd></div>
+          <div><dt>Works offline</dt><dd>The core of PheraOS works without an internet connection.</dd></div>
+          <div><dt>No account needed</dt><dd>You don't need an account to use it.</dd></div>
+          <div><dt>AI is optional</dt><dd>It's off until you set it up. When you do, it only goes to the provider you pick.</dd></div>
+          <div><dt>No ads, no selling</dt><dd>There are no ads, and your information is not sold.</dd></div>
+          <div><dt>This website</dt><dd>It uses no cookies, analytics or trackers.</dd></div>
+        </dl>
       </div>
     </div>
   </section>
 
   <section class="sec" id="faq" aria-labelledby="faq-title">
     <div class="wrap faq-wrap">
-      <div class="side-title"><div class="sticky" data-reveal>
-        <p class="label"><b>04</b> &nbsp;Questions</p>
-        <h2 class="display" id="faq-title" style="margin-top:22px">Good <em>to know.</em></h2>
-      </div></div>
-      <div class="faq" data-reveal>
-        <details><summary>Can I download PheraOS now?<i aria-hidden="true"></i></summary><p>Not yet. PheraOS is in a private beta with a small group of testers. We'll announce here when it's available.</p></details>
-        <details><summary>Which computers does it run on?<i aria-hidden="true"></i></summary><p>PheraOS is made for Mac first. A Windows version is being tested in the private beta.</p></details>
-        <details><summary>How much will it cost?<i aria-hidden="true"></i></summary><p>Pricing hasn't been announced. Nothing is for sale on this site.</p></details>
-        <details><summary>Does Phera Mode lock my computer?<i aria-hidden="true"></i></summary><p>No. Phera Mode helps you stay on task, but it never locks your device, and you can always end a session.</p></details>
-        <details><summary>Do I need an internet connection?<i aria-hidden="true"></i></summary><p>No. The core of PheraOS works offline. Optional features such as cloud AI providers need a connection.</p></details>
+      <div class="faq-title" data-reveal>
+        <p class="k k-line">Questions</p>
+        <h2 class="h-sec" id="faq-title">Good to know.</h2>
+      </div>
+      <div class="faq glass" data-reveal>
+        <details>
+          <summary>Can I download PheraOS now?</summary>
+          <p>Not yet. PheraOS is in a private beta with a small group of testers. We'll put it here when it's available.</p>
+        </details>
+        <details>
+          <summary>Which computers does it run on?</summary>
+          <p>PheraOS is made for Mac first. A Windows version is being tested in the private beta.</p>
+        </details>
+        <details>
+          <summary>How much will it cost?</summary>
+          <p>Pricing hasn't been announced. Nothing is for sale on this site.</p>
+        </details>
+        <details>
+          <summary>Does Phera Mode lock my computer?</summary>
+          <p>No. Phera Mode never locks your Mac, and you can always leave a session.</p>
+        </details>
+        <details>
+          <summary>Do I need an internet connection?</summary>
+          <p>No. The core of PheraOS works offline. Optional AI providers need a connection.</p>
+        </details>
+        <details>
+          <summary>Which subjects or levels does it suit?</summary>
+          <p>Setup covers Australia, the US, India, the UK, Canada, New Zealand, Singapore and a general option, from school to university.</p>
+        </details>
+        <details>
+          <summary>Can I change how it looks?</summary>
+          <p>Yes. PheraOS has 13 themes, and light and dark follow your Mac.</p>
+        </details>
       </div>
     </div>
   </section>
 
   <section class="closing" aria-labelledby="closing-title">
-    <div class="wrap">
-      <h2 id="closing-title" data-reveal>PheraOS is <em>coming to Mac</em><span class="dot">.</span></h2>
-      <div class="row" data-reveal>
-        <p class="body-l">Until it's ready, the preview above is the best way to try it.</p>
-        <a class="link" href="#preview">Back to the preview <span class="arr" aria-hidden="true">↑</span></a>
+    <div class="wrap" data-reveal>
+      <div>
+        <h2 class="h-sec" id="closing-title">Try a study day in the preview.</h2>
+        <p class="lead">PheraOS is in private beta, so the preview is the best way to see it for now.</p>
       </div>
+      <a class="btn pri lg" href="#preview">Back to the preview</a>
     </div>
   </section>
 </main>
 
-<footer>
+<footer class="foot">
   <div class="wrap">
     <span>© 2026 PheraOS</span>
     <nav aria-label="Footer">
@@ -257,6 +446,10 @@
     </nav>
   </div>
 </footer>
-<script src="assets/app.js"></script>
+
+<script src="assets/preview-core.js"></script>
+<script src="assets/preview-home.js"></script>
+<script src="assets/preview-study.js"></script>
+<script src="assets/site.js"></script>
 </body>
 </html>

@@ -1,25 +1,134 @@
 <!DOCTYPE html>
 <html lang="en-AU">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Accessibility — PheraOS</title><meta name="color-scheme" content="dark"><meta name="theme-color" content="#050505">
-<link rel="icon" href="assets/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css"></head>
-<body><a class="skip" href="#main">Skip to content</a>
-<header class="nav scrolled"><div class="wrap"><a class="brand" href="./" aria-label="PheraOS home"><img src="assets/logo.svg" alt="" width="26" height="26">PheraOS</a><ul><li><a href="./#preview">Preview</a></li><li><a href="./#tools">Tools</a></li><li><a href="./#privacy">Privacy</a></li><li><a href="./#faq">Questions</a></li></ul><span class="state"><i aria-hidden="true"></i>Private beta</span></div></header>
-<main id="main" class="doc">
-<p class="label">Accessibility</p>
-<h1>Accessibility</h1><p class="updated">Last updated 19 December 2026</p>
-<p>We want everyone to be able to use this site, and we aim to meet WCAG 2.2 level AA.</p>
-<h2>What we've done</h2>
-<ul><li>The whole site, including the interactive preview, works with a keyboard. Use Tab to move, and the arrow keys to switch pages in the preview's sidebar.</li>
-<li>Text has strong contrast against the dark background.</li>
-<li>Images have text alternatives, and decorative graphics are hidden from screen readers.</li>
-<li>Buttons have clear labels, and a "Skip to content" link appears when you first press Tab.</li>
-<li>If your system is set to reduce motion, animations are turned off.</li>
-<li>The page works when zoomed in and on small screens.</li></ul>
-<h2>Known limits</h2>
-<p>The interactive preview is a visual demonstration. Its timer runs faster than real time and isn't announced every second, to avoid flooding screen readers.</p>
-<h2>Feedback</h2>
-<p>If something is hard to use, <a href="https://github.com/praatss/pheraos-website/issues">open an issue on this website's GitHub repository</a> and tell us what happened. We'll do our best to fix it.</p>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#9CC4F2">
+<meta name="color-scheme" content="light">
+<title>Accessibility · PheraOS</title>
+<meta name="description" content="How the PheraOS website and its preview are designed to be accessible, and what we know is still limited.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/legal.css">
+<script src="assets/theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="top wrap">
+  <header class="bar glass blur">
+    <a class="brand" href="./" aria-label="PheraOS home"><img src="assets/logo.svg" alt="" width="26" height="26">PheraOS</a>
+    <nav aria-label="Legal">
+      <ul>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="terms.html">Terms</a></li>
+        <li><a href="accessibility.html" aria-current="page">Accessibility</a></li>
+      </ul>
+    </nav>
+  </header>
+</div>
+
+<main id="main" class="wrap legal">
+  <nav class="toc" aria-labelledby="toc-title">
+    <p class="k" id="toc-title">Contents</p>
+    <ol>
+      <li><a href="#target"><span class="n">1</span>What we aim for</a></li>
+      <li><a href="#keyboard"><span class="n">2</span>Keyboard use</a></li>
+      <li><a href="#colour"><span class="n">3</span>Colour and contrast</a></li>
+      <li><a href="#motion"><span class="n">4</span>Motion, transparency and contrast settings</a></li>
+      <li><a href="#layout"><span class="n">5</span>Zoom, small screens and layout</a></li>
+      <li><a href="#preview"><span class="n">6</span>The preview</a></li>
+      <li><a href="#limits"><span class="n">7</span>Known limits</a></li>
+      <li><a href="#feedback"><span class="n">8</span>Feedback</a></li>
+    </ol>
+  </nav>
+
+  <article class="sheet">
+    <p class="k">Accessibility</p>
+    <h1>Accessibility</h1>
+    <p class="updated">Last updated 23 December 2026</p>
+
+    <section id="target" aria-labelledby="h-target">
+      <h2 id="h-target"><span class="n">1</span>What we aim for</h2>
+      <p>We designed this website and its preview to aim to meet WCAG 2.2 level AA. This page describes what the site is designed to do. It isn't a claim that every page has been independently audited, and it doesn't cover the PheraOS app in full (see section 7).</p>
+    </section>
+
+    <section id="keyboard" aria-labelledby="h-keyboard">
+      <h2 id="h-keyboard"><span class="n">2</span>Keyboard use</h2>
+      <ul>
+        <li>Every link, button and control can be reached with Tab and Shift+Tab, and activated with Enter or Space.</li>
+        <li>A "Skip to content" link appears when you first press Tab.</li>
+        <li>The keyboard focus ring is always visible.</li>
+        <li>Buttons, links and form controls use the browser's own elements, so screen readers announce their names and states.</li>
+      </ul>
+    </section>
+
+    <section id="colour" aria-labelledby="h-colour">
+      <h2 id="h-colour"><span class="n">3</span>Colour and contrast</h2>
+      <ul>
+        <li>The site has 13 colour themes, each in a light and a dark look.</li>
+        <li>For every theme and look, the text colours are calculated in code to reach at least 4.5:1 contrast against the background and cards.</li>
+        <li>Buttons show white or dark text, whichever gives the stronger contrast on the button colour.</li>
+        <li>Colour isn't the only way to show state. The selected theme is also marked with a pressed state and an outline.</li>
+      </ul>
+    </section>
+
+    <section id="motion" aria-labelledby="h-motion">
+      <h2 id="h-motion"><span class="n">4</span>Motion, transparency and contrast settings</h2>
+      <ul>
+        <li><strong>Reduced motion.</strong> When your system asks for reduced motion, animations and transitions are turned off, and pages don't scroll smoothly.</li>
+        <li><strong>Reduced transparency and increased contrast.</strong> When your system asks for either, the glass panels become solid and the secondary text is made stronger.</li>
+        <li>The site doesn't scroll the page for you or hijack scrolling.</li>
+      </ul>
+    </section>
+
+    <section id="layout" aria-labelledby="h-layout">
+      <h2 id="h-layout"><span class="n">5</span>Zoom, small screens and layout</h2>
+      <ul>
+        <li>The pages are designed to work at 375, 768 and 1440 pixels wide, with no sideways scrolling.</li>
+        <li>Text can be enlarged with your browser's zoom. The site doesn't block zoom.</li>
+        <li>On phones, the contents list sits above the text. On wide screens, it stays beside the text as you scroll.</li>
+        <li>Decorative images and icons are hidden from screen readers.</li>
+      </ul>
+    </section>
+
+    <section id="preview" aria-labelledby="h-preview">
+      <h2 id="h-preview"><span class="n">6</span>The preview</h2>
+      <ul>
+        <li>The preview's sidebar is made of buttons, which you can reach and activate with the keyboard.</li>
+        <li>It uses made-up sample data, so there's nothing personal to read or hide.</li>
+        <li>Its controls have text labels, and the theme swatches say which theme they select.</li>
+      </ul>
+    </section>
+
+    <section id="limits" aria-labelledby="h-limits">
+      <h2 id="h-limits"><span class="n">7</span>Known limits</h2>
+      <ul>
+        <li>The preview is a simplified demonstration, not the app. Its screen reader experience hasn't been tested as thoroughly as the rest of the site.</li>
+        <li>The PheraOS app is still in development. In the app, VoiceOver, Reduce Motion, Reduce Transparency and Increased Contrast have been built but not yet fully tested in the running app.</li>
+        <li>The app hasn't yet been tested on Intel Macs, or on macOS 14 and 15, which use a simpler look.</li>
+      </ul>
+    </section>
+
+    <section id="feedback" aria-labelledby="h-feedback">
+      <h2 id="h-feedback"><span class="n">8</span>Feedback</h2>
+      <p>If something is hard to use, <a href="https://github.com/praatss/pheraos-website/issues">open an issue on this website's GitHub repository</a>. Tell us the page, your browser or app, your device, and what happened.</p>
+      <div class="note">
+        <p><strong>GitHub issues are public.</strong> Don't include personal information in them.</p>
+      </div>
+    </section>
+  </article>
 </main>
-<footer><div class="wrap"><span>© 2026 PheraOS</span><nav aria-label="Footer"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="accessibility.html">Accessibility</a></nav></div></footer>
-</body></html>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>© 2026 PheraOS</span>
+    <nav aria-label="Footer">
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="accessibility.html">Accessibility</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

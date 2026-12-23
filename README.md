@@ -1,21 +1,44 @@
 # PheraOS website
 
-The website for PheraOS, the student operating environment. Plain HTML, CSS and JavaScript, with no build step and no dependencies.
+The website for PheraOS, a study app for senior high school and university students. It's plain HTML, CSS and JavaScript, with no build step and no dependencies.
 
-- `index.html`: landing page with an interactive preview of PheraOS (`assets/app.js`)
-- `privacy.html`, `terms.html`, `accessibility.html`: legal and accessibility pages
-- `assets/`: styles, script and logo
+## Files
+
+- `index.html`: the landing page, with an interactive preview of the app
+- `privacy.html`, `terms.html`, `accessibility.html`: the legal and accessibility pages
+- `assets/theme.js`: the 13 colour themes in light and dark. Loads in `<head>`, without `defer`, so the page never flashes the wrong theme.
+- `assets/base.css`: shared tokens and Liquid Glass parts, used by every page and by the preview
+- `assets/site.css`, `assets/site.js`: the landing page's layout and behaviour
+- `assets/legal.css`: the top bar, reading sheet, contents list, footer and print styles for the legal pages
+- `assets/preview.css`, `assets/preview-study.css`: the preview's styles
+- `assets/preview-core.js`: the preview's navigation, sample data and shared state
+- `assets/preview-home.js`, `assets/preview-study.js`: the preview's pages
+- `assets/logo.svg`: the logo
 
 ## View it locally
+
+From the website folder, run:
 
 ```bash
 python3 -m http.server 8765 --bind 127.0.0.1
 ```
 
-Then open http://127.0.0.1:8765.
+Then open http://127.0.0.1:8765 in your browser.
 
-## Checklist the site was built against
+## How the themes work
 
-Privacy policy · terms · cookie policy (no cookies are used, so no consent banner) · refund policy (nothing is sold) · no forms, so no form consent needed · no data collected · no analytics · no third-party embeds or web fonts · accessibility (keyboard, contrast, alt text, reduced motion) · clear button labels · no reviews or testimonials · no unsupported claims (private beta, no pricing) · contact via GitHub issues · all images are original · Australian law referenced.
+- `theme.js` sets CSS variables on `<html>`. Everything on the site takes its colours from those variables, so every theme works in both looks.
+- Each theme has a light and a dark look. The look follows the choice you make on the page, and the default is Aurora Sapphire in light.
+- The text colours for each theme and look are calculated in code to reach at least 4.5:1 contrast against the background and cards.
+- Your choices are saved in your browser's local storage under `phera.theme` and `phera.look`. Nothing is sent anywhere. To reset them, clear this website's data in your browser's settings.
+- The `theme-color` and `color-scheme` meta tags are updated for each choice.
 
-The legal pages are a sensible starting point, not legal advice. Have them checked before PheraOS is sold.
+## Rules to keep
+
+- No cookies, analytics, trackers, forms that send data, web fonts, CDNs or third-party requests.
+- No personal names, email addresses, local paths or tokens in the code or the text.
+- Use the variables in `base.css` and `theme.js` for colour, so all themes work.
+
+## Not legal advice
+
+The legal pages are a starting point, not legal advice. Have them checked by a lawyer before PheraOS is sold. They don't name a legal operator, ABN or postal address yet, and those need to be added by the owner.
