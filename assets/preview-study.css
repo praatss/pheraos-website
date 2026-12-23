@@ -306,3 +306,41 @@ html[data-look="light"] .ps-page .pv-chip[aria-pressed="true"]{background:rgba(v
 }
 
 .pv-app .ps-h{margin:0;font:600 15px/1.2 var(--sans);color:var(--ink);letter-spacing:0;text-transform:none}
+
+/* Phones: larger type and touch targets, and cards that use the full width */
+@container win (max-width:639px){
+  .pv-app .ps-tile{padding:14px 10px}
+  .pv-app .ps-me>.ps-title{font-size:32px}
+  .ps-page .switch{display:flex;max-width:100%}
+  .ps-page .switch button{flex:1 1 auto;min-width:0;min-height:38px;padding:0 6px}
+  .ps-page .pv-head .pv-actions{gap:7px}
+  .pv-app .ps-page .pv-head .pv-actions .btn:not(.ic),.pv-app.pv-app .ps-page .pv-actions .btn:not(.ic){flex:1 1 auto;min-height:40px;padding:0 9px;font-size:13.5px}
+  .pv-app .ps-arow-txt span{white-space:normal}
+  .pv-app .ps-gname span{text-wrap:balance}
+  .pv-app .ps-overall-txt{flex-basis:130px}
+  .pv-app .ps-ontrack{flex:1 0 100%;flex-direction:row;align-items:baseline;justify-content:flex-start;gap:8px;padding-top:14px;border-top:.8px solid var(--hair)}
+  .pv-app .ps-themes{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .pv-app .ps-theme{flex-direction:row;gap:9px;width:100%;min-height:48px;padding:6px 8px 6px 6px;border-radius:17px;font-size:12.5px;line-height:1.2;text-align:left}
+  .pv-app .ps-theme .ps-sw{flex:none;width:36px;height:36px;border-radius:12px}
+  .pv-app .ps-page .btn.ps-rate{flex:none;width:calc(25cqw - 8px);min-width:0;min-height:50px;padding:6px 2px}
+  .pv-app .ps-levelcard{flex-direction:row;align-items:flex-start;gap:16px;padding:18px}
+  .pv-app .ps-level,.pv-app .ps-level .ps-ring{width:92px;height:92px}
+  .pv-app .ps-level-c small{font-size:10.5px;letter-spacing:.6px}
+  .pv-app .ps-level-c b{font-size:32px}
+  .pv-app .ps-levelcard h4{font-size:24px}
+}
+/* Touch screens of any size */
+@media (pointer:coarse){
+  .pv-app :is(.ps-stat span,.ps-arow-txt span,.ps-day-lab,.ps-legend,.ps-method,.ps-face-k,.ps-rate small,.ps-ringbox small,.ps-ontrack span,.ps-target-key,.ps-gname span,.ps-note,.ps-achi span,.ps-look,.ps-small,.ps-tile-k,.ps-levelcard .ps-small){font-size:12px}
+  .ps-page .pv-chip{padding:0 14px;font-size:13.5px}
+  .pv-app .ps-step .btn{width:40px;min-height:40px;padding:0}
+  .pv-app .ps-delta{font-size:12px}
+  .pv-app .ps-kbd{display:none}
+  .pv-app .ps-page .btn:not(.ic){min-height:40px}
+  .pv-app .ps-grow-main{min-height:44px}
+  .pv-app .ps-link{min-height:40px}
+}
+/* The smallest phones: the labels need the room of their icons */
+@container win (max-width:339px){
+  .pv-app .ps-tile-k svg{display:none}
+}

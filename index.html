@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PheraOS: the student operating environment</title>
 <meta name="description" content="PheraOS is a calm, local-first study environment for Mac: plan your week, lock in with Phera Mode and review what you've learned. Currently in private beta.">
-<meta name="theme-color" content="#1B2F8F">
+<meta name="theme-color" content="#0A1740">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://pheraos.app/">
 <meta property="og:type" content="website">
@@ -40,8 +40,6 @@
     <a class="brand" href="./" aria-label="PheraOS home"><img src="assets/logo.svg" alt="" width="28" height="28"><span class="brand-name">PheraOS</span></a>
     <ul class="links">
       <li><a href="#preview">Preview</a></li>
-      <li><a href="#day">Your day</a></li>
-      <li><a href="#privacy">Privacy</a></li>
       <li><a href="#faq">Questions</a></li>
     </ul>
     <a class="btn beta" href="#beta-tester" data-form="beta">Want to be a beta tester?</a>
@@ -51,27 +49,25 @@
 <main id="main">
 
   <section class="hero" aria-labelledby="hero-title">
-    <div class="wrap hero-grid">
-      <h1 class="h-hero enter" id="hero-title">Study, without the noise.</h1>
-      <div class="hero-copy enter d2">
-        <p class="lead">PheraOS is a study app for Mac. It plans your week, helps you stay on one task with Phera Mode and brings back the flashcards you're about to forget. Your work stays on your device.</p>
-        <div class="actions">
-          <a class="btn pri lg" href="#preview">Try the preview</a>
-          <a class="btn lg" href="#day">See a study day</a>
-        </div>
+    <div class="wrap">
+      <h1 class="h-hero enter" id="hero-title">Study, <br>without the noise.</h1>
+      <p class="lead enter d2">PheraOS is a study app for Mac that plans your week and helps you stay on one task.</p>
+      <div class="actions enter d2">
+        <a class="btn pri lg" href="#preview">Try the preview</a>
+        <a class="btn lg apply" href="#beta-tester" data-form="beta">Apply to test</a>
       </div>
     </div>
   </section>
 
   <section class="stage-sec" id="preview" aria-labelledby="preview-title">
-    <div class="wrap">
-      <h2 class="sr" id="preview-title">Interactive preview</h2>
+    <h2 class="sr" id="preview-title">Interactive preview</h2>
 
-      <div class="dock glass" role="region" aria-labelledby="pick-title">
-        <p class="dock-title"><span id="pick-title">Pick a theme</span> <span class="theme-name" id="theme-name" aria-live="polite">Aurora Sapphire</span></p>
-        <div class="themes" id="themes" role="group" aria-label="Themes"></div>
-      </div>
+    <div class="dock" role="region" aria-labelledby="pick-title">
+      <p class="dock-title"><span class="sr" id="pick-title">Pick a theme</span> <span class="theme-name" id="theme-name" aria-live="polite">Aurora Sapphire</span></p>
+      <div class="themes" id="themes" role="group" aria-label="Themes"></div>
+    </div>
 
+    <div class="stage-wrap">
       <div class="stage">
 <div class="pv-app" id="preview-app" role="region" aria-label="Interactive preview of PheraOS">
   <aside class="pv-side" aria-label="Sidebar">
@@ -237,167 +233,35 @@
   </svg>
 </div>
       </div>
-      <p class="stage-note">These are PheraOS's own themes, and picking one changes this whole page. The preview is a simplified version of the app with sample data, so the app itself may differ.</p>
+      <p class="stage-note">Pick a colour, then have a look around. It's a simplified preview with sample data.</p>
     </div>
   </section>
 
-  <section class="sec" id="day" aria-labelledby="day-title">
-    <div class="wrap">
-      <div class="day-head" data-reveal>
-        <p class="k k-line">Your day</p>
-        <h2 class="h-sec" id="day-title">A study day, from morning to night</h2>
-        <p class="lead">Where PheraOS fits into an ordinary day, and the part of the app you'd have open at the time.</p>
-      </div>
-
-      <ol class="rail">
-        <li class="moment m1" data-reveal>
-          <div class="piece glass">
-            <p class="k">This week</p>
-            <div class="wk">
-              <div class="d"><b>Mon</b>
-                <span class="ev" style="--t:#34C77B"><time>09:00</time>Biology lecture</span>
-                <span class="ev" style="--t:var(--sub)"><time>14:00</time>Study group</span></div>
-              <div class="d"><b>Tue</b>
-                <span class="ev" style="--t:#4C8DFF"><time>11:00</time>Mathematics tutorial</span></div>
-              <div class="d today"><b>Wed</b>
-                <span class="ev" style="--t:#34C77B"><time>10:00</time>Biology lab</span>
-                <span class="ev" style="--t:#FF9F45"><time>19:30</time>Essay planning</span></div>
-              <div class="d"><b>Thu</b>
-                <span class="ev" style="--t:#4C8DFF"><time>09:00</time>Mathematics lecture</span>
-                <span class="ev" style="--t:#A56BFF"><time>13:00</time>Chemistry practical</span></div>
-              <div class="d"><b>Fri</b>
-                <span class="ev" style="--t:#FF9F45"><time>10:00</time>History seminar</span></div>
-            </div>
-          </div>
-          <div class="note">
-            <p class="time"><b>7:40 am</b>Before class</p>
-            <h3 class="h-sub">The week at a glance</h3>
-            <p class="soft">Open My Week before the first bell. Lectures, labs and study groups sit on the days they fall.</p>
-            <a class="more" href="#preview" data-open="My Week">Open My Week</a>
-          </div>
-        </li>
-
-        <li class="moment m2" data-reveal>
-          <div class="piece glass">
-            <p class="k">Coming up</p>
-            <ul class="due">
-              <li><i class="bar" style="--t:#4C8DFF" aria-hidden="true"></i>
-                <div><span class="ttl">Problem set 4</span><span class="meta">Mathematics · Assignment · 10%</span></div>
-                <span class="when soon">Tomorrow</span></li>
-              <li><i class="bar" style="--t:#34C77B" aria-hidden="true"></i>
-                <div><span class="ttl">Enzyme lab report</span><span class="meta">Biology · Report · 20%</span></div>
-                <span class="when">In 3 days</span></li>
-              <li><i class="bar" style="--t:#A56BFF" aria-hidden="true"></i>
-                <div><span class="ttl">Titration practical</span><span class="meta">Chemistry · Practical · 20%</span></div>
-                <span class="when">In 5 days</span></li>
-            </ul>
-          </div>
-          <div class="note">
-            <p class="time"><b>11:20 am</b>Between classes</p>
-            <h3 class="h-sub">Check what's due</h3>
-            <p class="soft">Subjects lists each assessment with its weight and date, so the next deadline is easy to see.</p>
-            <a class="more" href="#preview" data-open="Subjects">Open Subjects</a>
-          </div>
-        </li>
-
-        <li class="moment m3" data-reveal>
-          <div class="piece glass">
-            <p class="k">Phera Mode</p>
-            <span class="lbl">What will you work on?</span>
-            <div class="field">Questions 1 to 5 on enzymes</div>
-            <span class="lbl">Subject</span>
-            <div class="chips">
-              <span class="chip on"><i style="--t:#34C77B" aria-hidden="true"></i>Biology</span>
-              <span class="chip"><i style="--t:#A56BFF" aria-hidden="true"></i>Chemistry</span>
-              <span class="chip"><i style="--t:#4C8DFF" aria-hidden="true"></i>Mathematics</span>
-            </div>
-            <div class="pm-foot">
-              <span class="soft">Length: 50 minutes</span>
-              <a class="btn pri" href="#preview" data-open="Phera Mode">Enter Phera Mode</a>
-            </div>
-          </div>
-          <div class="note">
-            <p class="time"><b>4:15 pm</b>After school</p>
-            <h3 class="h-sub">One subject, one goal</h3>
-            <p class="soft">Choose a subject and write one goal, then start Phera Mode. It keeps distractions out of the way and never locks your Mac.</p>
-            <a class="more" href="#preview" data-open="Phera Mode">Open Phera Mode</a>
-          </div>
-        </li>
-
-        <li class="moment m4" data-reveal>
-          <div class="piece glass">
-            <p class="k">Subjects</p>
-            <div class="gr">
-              <div class="n"><b>Biology</b><span>Needs 79.3% on the rest for 80%</span></div>
-              <div class="gm" style="--t:#34C77B"><i style="width:84%"></i><b style="left:80%"></b></div>
-              <div class="pct">84%</div>
-            </div>
-            <div class="gr">
-              <div class="n"><b>Chemistry</b><span>Needs 72.4% on the rest for 72%</span></div>
-              <div class="gm" style="--t:#A56BFF"><i style="width:68%"></i><b style="left:72%"></b></div>
-              <div class="pct">68%</div>
-            </div>
-          </div>
-          <div class="note">
-            <p class="time"><b>7:00 pm</b>Marks back</p>
-            <h3 class="h-sub">See what's left to earn</h3>
-            <p class="soft">Grades shows where each subject stands, and what you need on the rest to reach your target.</p>
-            <a class="more" href="#preview" data-open="Grades">Open Grades</a>
-          </div>
-        </li>
-
-        <li class="moment m5" data-reveal>
-          <div class="piece glass">
-            <p class="k">Study</p>
-            <div class="st">
-              <div><b>12</b><span>cards due</span></div>
-              <div><b>6</b><span>new</span></div>
-            </div>
-            <div class="fc">
-              <span class="lbl">Question</span>
-              <p>What does ATP synthase make?</p>
-              <a class="btn pri" href="#preview" data-open="Study">Show answer</a>
-            </div>
-          </div>
-          <div class="note">
-            <p class="time"><b>10:00 pm</b>Before bed</p>
-            <h3 class="h-sub">Ten minutes of cards that are due</h3>
-            <p class="soft">Study brings back only the flashcards you're about to forget. Show the answer, then rate how well you knew it.</p>
-            <a class="more" href="#preview" data-open="Study">Open Study</a>
-          </div>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="sec" id="privacy" aria-labelledby="privacy-title">
-    <div class="wrap">
-      <div class="panel glass" data-reveal>
-        <div>
-          <p class="k k-line">Privacy</p>
-          <h2 class="h-sec" id="privacy-title">Your work stays on your Mac.</h2>
-          <p class="lead">PheraOS keeps your tasks, notes and study history on your device. The parts that need the internet are optional, and you choose them.</p>
-          <a class="more" href="privacy.html">Read the privacy policy</a>
-        </div>
-        <dl class="facts">
-          <div><dt>Stored on your device</dt><dd>Your tasks, notes and study history are kept on your Mac.</dd></div>
-          <div><dt>Works offline</dt><dd>The core of PheraOS works without an internet connection.</dd></div>
-          <div><dt>No account needed</dt><dd>You don't need an account to use it.</dd></div>
-          <div><dt>AI is optional</dt><dd>It's off until you set it up. When you do, it only goes to the provider you pick.</dd></div>
-          <div><dt>No ads, no selling</dt><dd>There are no ads, and your information is not sold.</dd></div>
-          <div><dt>This website</dt><dd>It uses no cookies, analytics or trackers.</dd></div>
-        </dl>
-      </div>
+  <section class="sec features" aria-labelledby="features-title">
+    <div class="wrap" data-reveal>
+      <h2 class="sr" id="features-title">What PheraOS does</h2>
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <symbol id="i-f-offline" viewBox="0 0 24 24"><path d="M2.8 9.6a14 14 0 0 1 5-3M11.6 5.6a14 14 0 0 1 9.6 4M6 13a9.4 9.4 0 0 1 3.6-2.2M14.4 10.8A9.4 9.4 0 0 1 18 13M9.2 16.3a4.8 4.8 0 0 1 5.6 0M12 19.4h.01M4 3.5l16 17"/></symbol>
+        <symbol id="i-f-mac" viewBox="0 0 24 24"><rect x="4.5" y="5" width="15" height="10.5" rx="2"/><path d="M2.5 18.8h19"/></symbol>
+      </svg>
+      <ul class="feats">
+        <li><a href="#preview" data-open="My Week"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-calendar"/></svg><span>Plan <br>your week</span></a></li>
+        <li><a href="#preview" data-open="Phera Mode"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-scope"/></svg><span>Focus with <br>Phera Mode</span></a></li>
+        <li><a href="#preview" data-open="Subjects"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-s-flag"/></svg><span>See <br>what's due</span></a></li>
+        <li><a href="#preview" data-open="Study"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-s-cards"/></svg><span>Review your <br>flashcards</span></a></li>
+        <li><a href="#preview" data-open="Grades"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chart"/></svg><span>Track <br>your marks</span></a></li>
+        <li><a href="#themes"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-s-palette"/></svg><span>Choose from <br>13 themes</span></a></li>
+        <li><a href="#offline"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-f-offline"/></svg><span>Study <br>offline</span></a></li>
+        <li><a href="privacy.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-f-mac"/></svg><span>Your work stays <br>on your Mac</span></a></li>
+      </ul>
+      <p class="promise">No account and no ads. AI is optional, and off until you set it up. <a href="privacy.html">Read the privacy policy</a></p>
     </div>
   </section>
 
   <section class="sec" id="faq" aria-labelledby="faq-title">
-    <div class="wrap faq-wrap">
-      <div class="faq-title" data-reveal>
-        <p class="k k-line">Questions</p>
-        <h2 class="h-sec" id="faq-title">Good to know.</h2>
-      </div>
-      <div class="faq glass" data-reveal>
+    <div class="wrap" data-reveal>
+      <h2 class="h-sec" id="faq-title">Questions</h2>
+      <div class="faq">
         <details>
           <summary>Can I download PheraOS now?</summary>
           <p>Not yet. PheraOS is in a private beta with a small group of testers. <a href="#beta-tester" data-form="beta">Apply to be one</a>.</p>
@@ -414,7 +278,7 @@
           <summary>Does Phera Mode lock my computer?</summary>
           <p>No. Phera Mode never locks your Mac, and you can always leave a session.</p>
         </details>
-        <details>
+        <details id="offline">
           <summary>Do I need an internet connection?</summary>
           <p>No. The core of PheraOS works offline. Optional AI providers need a connection.</p>
         </details>
@@ -430,16 +294,10 @@
     </div>
   </section>
 
-  <section class="closing" aria-labelledby="closing-title">
+  <section class="sec closing" aria-labelledby="closing-title">
     <div class="wrap" data-reveal>
-      <div>
-        <h2 class="h-sec" id="closing-title">Want to be a beta tester?</h2>
-        <p class="lead">PheraOS is in private beta. Tell us about yourself and why you'd like to try it early.</p>
-      </div>
-      <div class="actions">
-        <a class="btn pri lg" href="#beta-tester" data-form="beta">Apply to test</a>
-        <a class="btn lg" href="#support" data-form="support">Contact support</a>
-      </div>
+      <h2 class="h-sec" id="closing-title">Want to be a beta tester?</h2>
+      <a class="btn pri lg" href="#beta-tester" data-form="beta">Apply to test</a>
     </div>
   </section>
 </main>

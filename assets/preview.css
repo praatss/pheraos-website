@@ -3,7 +3,7 @@
    layout follows the width it is given, the way the app's window does. Colours come from base.css and theme.js. */
 [hidden]{display:none!important}
 
-.pv-app{--side:216px;--lead:calc(var(--side) + 36px);--pad-r:36px;--top:20px;position:relative;container:win / inline-size;isolation:isolate;width:100%;height:clamp(560px,74vh,800px);min-height:560px;max-height:800px;overflow:hidden;border-radius:26px;background:var(--mesh) 0 0/100% 100% no-repeat;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),0 0 0 .5px rgba(18,23,41,.28),0 34px 70px -26px rgba(18,23,41,.5),0 14px 30px -14px rgba(18,23,41,.25);color:var(--ink);font:13px/1.35 var(--sans);text-align:left}
+.pv-app{--side:216px;--lead:calc(var(--side) + 36px);--pad-r:36px;--top:20px;position:relative;container:win / inline-size;isolation:isolate;width:100%;height:clamp(560px,74vh,800px);max-height:800px;overflow:hidden;border-radius:26px;background:var(--mesh) 0 0/100% 100% no-repeat;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),0 0 0 .5px rgba(18,23,41,.28),0 34px 70px -26px rgba(18,23,41,.5),0 14px 30px -14px rgba(18,23,41,.25);color:var(--ink);font:13px/1.35 var(--sans);text-align:left}
 html[data-look="dark"] .pv-app{box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 34px 70px -26px rgba(0,0,0,.8),0 14px 30px -14px rgba(0,0,0,.5)}
 .pv-app.collapsed{--side:64px}
 .pv-app button{font:inherit;color:inherit}
@@ -224,6 +224,8 @@ section[data-page="Today"]{padding-top:58px}
 .pv-stage-note{margin:0;font-size:10px;line-height:1.4;color:var(--sub);text-align:center;max-width:620px;align-self:center}
 .pv-sheet{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.45)}
 .pv-sheet-card{width:440px;max-width:100%;display:flex;flex-direction:column;gap:14px;padding:22px}
+.pv-app .pv-sheet-card{background:#171a29;max-height:100%;overflow-y:auto}
+.pv-sheet-card>*{flex-shrink:0}
 .pv-sheet-card h4{margin:0;font:600 18px/1.2 var(--sans);color:var(--ink)}
 .pv-sheet-card .pv-lbl{margin:0}
 .pv-sheet-card textarea.field{border-radius:12px}
@@ -320,40 +322,150 @@ html[data-look="dark"] .pv-app .pv-chip[aria-pressed="true"]{background:rgba(var
   .pv-stage-body{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
   .pv-stage-body>.pv-stage-mid{grid-column:1/-1;order:-1}
 }
-/* Narrow: under 640px the sidebar becomes a strip at the top and pages use smaller margins. */
+/* Seven columns don't fit beside the icon sidebar on a tablet, so the week lists one day a row */
+@container win (max-width:899px){
+  /* The week reads down the page, one row a day */
+  .pv-week-wrap{margin:0;overflow:visible}
+  .pv-week{grid-template-columns:minmax(0,1fr);gap:8px}
+  .pv-day{position:relative;gap:6px;min-height:60px;padding:10px 10px 10px 66px;border-radius:20px}
+  .pv-day-h{position:absolute;left:14px;top:13px;flex-direction:column;align-items:flex-start;gap:4px}
+  .pv-day-h span{font-size:12px}.pv-day-h b{font-size:18px}
+  .pv-wk-ev{flex-direction:row;align-items:baseline;gap:12px;padding:10px 12px}
+  .pv-wk-ev b{flex:none;width:36px;font-size:12px}
+  .pv-wk-ev span{font-size:14px}
+  .pv-free{margin:0;padding:11px 0;text-align:left;font-size:13px}
+}
+/* Narrow: under 640px the sidebar becomes a tab bar at the bottom, and pages use smaller margins and larger type. */
 @container win (max-width:639px){
-  .pv-side{top:10px;left:10px;right:10px;bottom:auto;width:auto;height:58px;flex-direction:row;align-items:center;padding:6px 8px;gap:6px}
-  .pv-side-list{flex-direction:row;padding:0;overflow-x:auto;overflow-y:hidden;flex:1;min-width:0;align-items:center}
-  .pv-group{flex-direction:row;gap:2px;flex:none}
-  .pv-group+.pv-group{margin-top:0;margin-left:6px;padding-left:8px;box-shadow:inset 1px 0 0 var(--rule)}
-  .pv-side-foot{flex-direction:row;padding-top:0;flex:none}
+  .pv-side,.pv-app.collapsed .pv-side{inset:auto 10px 10px;width:auto;height:64px;flex-direction:row;align-items:center;gap:0;padding:5px;border-radius:24px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;background:var(--glass-bar);-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7)}
+  .pv-side::-webkit-scrollbar{display:none}
+  .pv-side-list{flex:none;flex-direction:row;padding:0;overflow:visible}
+  .pv-group,.pv-side-foot{flex:none;flex-direction:row;gap:0;padding:0}
+  .pv-group+.pv-group{margin-top:0}
   .pv-lights,.pv-collapse{display:none}
-  .pv-side-list{padding-right:22px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent)}
-  .pv-row{width:auto;padding:8px 10px;min-height:40px;font-size:13px}
+  .pv-row,.pv-app.collapsed .pv-row{flex-direction:column;justify-content:center;gap:4px;width:auto;min-width:58px;height:54px;padding:0 5px;border-radius:19px;font-size:11px;line-height:1}
   .pv-app.collapsed .pv-row span{display:inline}
-  .pv-app.collapsed .pv-row{justify-content:flex-start;padding:8px 10px}
-  .pv-main{top:76px}
-  .pv-view{padding:0 16px}
-  .pv-switch{top:0;left:50%;transform:translateX(-50%);max-width:calc(100% - 32px)}
-  .pv-page{padding-top:50px;gap:16px}
-  .pv-title,.pv-title-xl{font-size:28px}
-  .pv-greet{font-size:30px}
-  .pv-stage{padding:18px 16px 14px}
-  .pv-stage{overflow-y:auto}
+  .pv-row>.icon{width:21px;height:21px}
+  .pv-main{top:12px}
+  .pv-view{padding:0 14px}
+  .pv-switch{top:0;left:50%;transform:translateX(-50%);max-width:calc(100% - 28px);background:var(--glass-bar);-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7)}
+  .pv-switch::-webkit-scrollbar{display:none}
+  .pv-switch button{height:36px;padding:0 13px;font-size:13.5px}
+  .pv-page{padding-top:58px;gap:16px}
+  section[data-page="Today"]{padding-top:56px}
+  .pv-app[data-current="Knowledge"] .pv-page{padding-top:20px}
+  .pv-title,.pv-title-xl{font-size:30px}
+  .pv-greet{font-size:32px}
+  .pv-date,.pv-sum{font-size:14px}
+  .pv-toast{bottom:86px}
+  .pv-empty:not([hidden]){display:grid;place-content:center;min-height:calc(100% - 20px);padding:60px 6px 90px}
+  /* The buttons stay put, and the rest of the session scrolls under them */
+  /* The timer sits beside the title, so the countdown is on screen straight away */
+  .pv-stage-mid{display:grid;grid-template-columns:auto minmax(0,auto);justify-content:center;justify-items:start;align-items:center;gap:4px 18px;text-align:left}
+  .pv-stage-mid>*{grid-column:2}
+  .pv-stage-mid>.pv-dock{grid-column:1;grid-row:1/span 4;width:128px;height:128px}
+  .pv-stage-mid>.btn.ghost{margin-left:-12px}
+  .pv-sess-obj{font-size:23px}
+  .pv-stage-note>span{display:none}
+  .pv-sheet{padding:12px}
+  .pv-sheet-card{padding:18px;gap:12px}
+  .pv-app .pv-sheet .switch button{padding:0 4px}
+  .pv-obj-edit{justify-content:flex-start}
+  .pv-clock{font-size:30px}
+  .pv-stage{padding:18px 16px 12px;gap:12px}
   .pv-stage-top{flex:none;min-height:0;row-gap:10px}
-  .pv-stage-body{grid-template-columns:minmax(0,1fr);gap:14px;flex:none;align-items:stretch;overflow:visible}
+  .pv-stage-top .pv-grow{flex:0 0 100%;height:0;margin-top:-10px}
+  .pv-stage-top .pv-stage-ctx{flex:1}
+  .pv-stage-top .btn{flex:1 1 0}
+  .pv-stage-body{grid-template-columns:minmax(0,1fr);gap:14px;flex:1;align-items:stretch;align-content:start;grid-auto-rows:max-content;overflow-y:auto;scrollbar-width:none;margin:0 -16px;padding:4px 16px 10px}
   .pv-stage-body>.card{align-self:stretch;max-height:none;overflow:visible;flex:none}
   .pv-two{grid-template-columns:minmax(0,1fr)}
-  .pv-week-wrap{margin:0}
-  .pv-week{grid-template-columns:repeat(7,minmax(118px,1fr))}
   .pv-week-bottom{grid-template-columns:minmax(0,1fr)}
-  .pv-hero{padding:18px}
+  .pv-hero{padding:18px;border-radius:26px}
+  .pv-hero-text{flex-basis:100%}
+  .pv-hero-acts .btn{flex:1 1 auto}
   .pv-level{width:100%}
   .pv-legend{min-width:0;flex:1}
   .pv-cal-h{flex-wrap:wrap;gap:10px}
-  .pv-app .btn.lg{padding:0 14px}
 }
 @media (prefers-reduced-motion:reduce){
   .pv-toast,.pv-row,.pv-bar>i,.pv-ring .p{transition:none!important}
 }
 
+@media (pointer:coarse){
+  /* Fingers need bigger targets than a mouse, and small type is hard to read on a phone */
+  .pv-app .btn,.pv-app .btn.sm{min-height:40px;padding:0 14px;font-size:14px}
+  .pv-app .btn.lg{min-height:44px;padding:0 16px;font-size:15px}
+  .pv-app .btn.ic{width:40px;min-height:40px;padding:0}
+  .pv-chip,.pv-chip.prof,.pv-chip.dur,.pv-chip.day{min-height:38px;padding:0 13px;font-size:13.5px}
+  .pv-contract .pv-chip,.pv-phera .pv-chip{font-size:13.5px}
+  .pv-small,.pv-rr-sub,.pv-lv-foot,.pv-ev-t,.pv-enter small,.pv-stage-note,.pv-row-h>.pv-count{font-size:12px}
+  .pv-tag{height:22px;font-size:11px}
+  .pv-lbl,.pv-err,.pv-hint{font-size:13px}
+  .pv-task{min-height:44px;font-size:14.5px}
+  .pv-rr-title{font-size:15px}
+  .pv-un{min-height:48px;font-size:14px}
+  .pv-un>span{white-space:normal;line-height:1.35}
+  .pv-rec{flex-wrap:wrap;gap:3px 10px;padding:9px 0}
+  .pv-rec-obj{flex:1 0 100%;font-size:14.5px}
+  .pv-rec-meta{flex:1;font-size:13px}
+  /* 16px keeps iPhones from zooming in when a box is tapped */
+  .pv-app .field,.pv-app input,.pv-app select,.pv-app textarea,.pv-app .pv-sel{font-size:16px}
+  .pv-app .field{min-height:44px}
+  .pv-app .pv-sel{min-height:40px}
+  .pv-app .pv-time{width:128px}
+  .pv-stepper{flex-direction:row;border-radius:13px}
+  .pv-stepper button{width:44px;height:40px}
+  .pv-stepper button::after{display:none}
+  .pv-stepper .icon{width:14px;height:14px}
+  .pv-app .switch button{height:36px}
+  .pv-date,.pv-sum{font-size:14px}
+}
+/* The same, for the wider layout on tablets */
+@media (pointer:coarse){
+  @container win (min-width:640px){
+    .pv-row,.pv-app.collapsed .pv-row{min-height:42px}
+    .pv-switch button{height:34px}
+    .pv-page{padding-top:68px}
+    section[data-page="Today"]{padding-top:66px}
+  }
+}
+/* A phone on its side is short, so the icons get the room of the window buttons */
+@media (max-height:500px) and (orientation:landscape){
+  .pv-lights,.pv-collapse{display:none}
+  .pv-side,.pv-app.collapsed .pv-side{padding-top:8px}
+  .pv-side-list{padding-top:0}
+  /* The session scrolls between its buttons and its note, so nothing overlaps on a short screen */
+  .pv-stage{padding-block:16px 10px;gap:10px}
+  .pv-stage-top{flex:none}
+  .pv-stage-body{flex:1;min-height:0;align-items:start;align-content:start;grid-auto-rows:max-content;overflow-y:auto;scrollbar-width:none;padding-bottom:10px}
+  .pv-stage-body>.card{max-height:none;overflow:visible}
+  /* The timer sits beside the title, so the countdown is on screen straight away */
+  .pv-stage-mid{display:grid;grid-template-columns:auto minmax(0,auto);justify-content:center;justify-items:start;align-items:center;gap:6px 30px;text-align:left}
+  .pv-stage-mid>*{grid-column:2}
+  .pv-stage-mid>.pv-dock{grid-column:1;grid-row:1/span 4;width:140px;height:140px}
+  .pv-stage-mid>.btn.ghost{margin-left:-12px}
+  .pv-sess-obj{font-size:26px}
+  .pv-obj-edit{justify-content:flex-start}
+  .pv-clock{font-size:32px}
+  .pv-sheet{padding:10px 20px}
+  .pv-sheet-card{padding:16px 20px;gap:11px}
+}
+/* The smallest phones: both session buttons still fit on one row */
+@container win (max-width:339px){
+  .pv-stage-top .btn{padding-inline:8px;font-size:13px;gap:5px}
+  .pv-stage-mid{column-gap:12px}
+  .pv-stage-mid>.pv-dock{width:108px;height:108px}
+  .pv-clock{font-size:26px}
+  .pv-sess-obj{font-size:20px}
+  .pv-app .pv-stage-mid>.btn.ghost{margin-left:-8px;padding:0 8px;font-size:13px}
+  .pv-app .pv-sheet-card{padding:16px 14px}
+  .pv-app .pv-sheet-card .btn{padding:0 9px;font-size:13.5px}
+  .pv-app .pv-sheet .switch button{font-size:12px}
+}
+/* See the note in preview-core.js */
+@media (pointer:coarse){
+  .pv-app{scroll-margin-top:-18px}
+  .pv-switch{background:var(--glass-bar)}
+  .pv-app.waiting :is(.pv-view,.pv-stage-body){overflow-y:hidden}
+}

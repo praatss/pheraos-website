@@ -22,16 +22,27 @@
 html[data-look="dark"]{
   --ink:rgb(247,247,247);--ink-rgb:247,247,247;
   --card:rgba(255,255,255,.075);--hair:rgba(255,255,255,.12);--rule:rgba(255,255,255,.12);--well:rgba(247,247,247,.06);--track:rgba(247,247,247,.14);
-  --glass:rgba(20,22,34,.34);--glass-strong:rgba(18,20,32,.66);--glass-press:rgba(255,255,255,.14);
+  --glass:rgba(20,22,34,.34);--glass-strong:rgba(18,20,32,.66);--glass-bar:rgba(17,19,31,.93);--glass-press:rgba(255,255,255,.14);
   --edge:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 .6px rgba(255,255,255,.13);
   --lift:0 1px 2px rgba(0,0,0,.2),0 14px 34px -12px rgba(0,0,0,.5);
   --warn:#ffb35c;--good:#6fe09a;--bad:#ff9d94;
 }
 
 *{box-sizing:border-box}
+html{-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth;background:var(--m1);-webkit-text-size-adjust:100%;scroll-padding-top:96px}
 body{margin:0;color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--mesh) 0 0/100% 100% no-repeat;transition:background-image .6s ease}
+body::before{content:"";position:fixed;inset:0 0 auto;height:100vh;height:100lvh;z-index:-1;pointer-events:none;background:var(--mesh) 0 0/100% 100% no-repeat;transition:background-image .6s ease}
+/* Phones and tablets show a plain colour behind the clock and the browser's toolbar. The background fades into that colour at the top and bottom, so there's no hard edge. */
+@media (pointer:coarse){
+  html{background:var(--m0)}
+  /* Starting below the top edge lets iPhone Safari recolour its strip when the theme changes. It keeps the old colour while something fixed touches the edge. */
+  body::before{top:24px;background:linear-gradient(var(--m0),transparent 110px),linear-gradient(transparent calc(100% - 260px),var(--m0) calc(100% - 70px)),var(--mesh) 0 0/100% 100% no-repeat}
+}
+/* Held sideways, a phone also has plain strips at the left and right */
+@media (pointer:coarse) and (max-height:500px) and (orientation:landscape){
+  body::before{background:linear-gradient(90deg,var(--m0),transparent 90px calc(100% - 90px),var(--m0)),linear-gradient(var(--m0),transparent 110px),var(--mesh) 0 0/100% 100% no-repeat}
+}
 h1,h2,h3,h4,p{margin:0}
 a{color:inherit}
 button,input{font:inherit;color:inherit}
@@ -94,6 +105,6 @@ html[data-look="dark"] .field{background:rgba(0,0,0,.22);box-shadow:inset 0 0 0 
 
 @media (prefers-reduced-transparency:reduce),(prefers-contrast:more){
   :root{--glass:rgba(255,255,255,.82);--glass-strong:#fff;--card:rgba(255,255,255,.82);--sub:var(--ink)!important}
-  html[data-look="dark"]{--glass:rgba(16,18,28,.88);--glass-strong:#10121c;--card:rgba(16,18,28,.8)}
+  html[data-look="dark"]{--glass:rgba(16,18,28,.88);--glass-strong:#10121c;--glass-bar:#10121c;--card:rgba(16,18,28,.8)}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}

@@ -1,4 +1,4 @@
-/* PheraOS homepage behaviour: the theme dock and small reveals.
+/* PheraOS homepage behaviour: the themes, the navigation and small reveals.
    Uses PheraTheme from theme.js. The app preview has its own picker; both stay in step through the 'pheratheme' event. */
 (function () {
   'use strict';
@@ -32,6 +32,15 @@
       });
     }
     if (nameEl && current) nameEl.textContent = current.name;
+    centre();
+  }
+
+  // On phones the themes sit in one sliding row. Keep the chosen one in view.
+  function centre() {
+    var b = picker && picker.querySelector('[aria-pressed="true"]');
+    if (!b || picker.scrollWidth <= picker.clientWidth) return;
+    var p = picker.getBoundingClientRect(), r = b.getBoundingClientRect();
+    picker.scrollLeft += r.left + r.width / 2 - p.left - p.width / 2;
   }
 
   if (picker) picker.addEventListener('click', function (e) {
@@ -40,6 +49,19 @@
   });
   document.addEventListener('pheratheme', sync);
   sync();
+
+  // The navigation turns into a glass capsule once the page has moved.
+  var nav = document.querySelector('.site-nav');
+  function stick() { nav.classList.toggle('stuck', scrollY > 8); }
+  if (nav) { addEventListener('scroll', stick, { passive: true }); stick(); }
+
+  // A link to one of the questions opens its answer.
+  function answer() {
+    var d = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (d && d.tagName === 'DETAILS') { d.open = true; d.scrollIntoView({ block: 'start' }); }
+  }
+  addEventListener('hashchange', answer);
+  answer();
 
   // Small reveals. Anything not revealed here is shown by the fallback in the head after a moment.
   var items = document.querySelectorAll('[data-reveal]');

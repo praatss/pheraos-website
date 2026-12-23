@@ -112,7 +112,7 @@
     st.setProperty('--tint-share', Math.round(r.tintShare * 100) + '%');
     for (var n in r.status) st.setProperty('--' + n, css(r.status[n]));
     st.setProperty('--mesh', draw(t.key + api.look, r.mesh, dark));
-    meta('theme-color', css(r.mesh[1])); meta('color-scheme', api.look);
+    meta('theme-color', css(r.mesh[0])); meta('color-scheme', api.look);
     document.dispatchEvent(new CustomEvent('pheratheme', { detail: { key: t.key, look: api.look } }));
   }
   api.set = function (k) { if (!find(k) || k === api.key) return; api.key = k; write('phera.theme', k); apply(); };

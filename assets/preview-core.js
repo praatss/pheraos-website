@@ -111,9 +111,19 @@
       var label = sec ? (sec[2].length > 1 ? sec[2].filter(function (p) { return p[1] === id; })[0][0] : sec[0]) : 'Settings';
       empty.innerHTML = '<div class="pv-empty-in">' + icon(sec ? sec[1] : 'gear') + '<h3>' + esc(label) + '</h3><p>' + esc(ABOUT[id] || '') + '</p><p class="soft">This page isn\'t in the website preview.</p><div class="pv-actions">' + (id === 'Settings' ? '<button type="button" class="btn pri" data-go="Me">Change the theme</button>' : '') + '<button type="button" class="btn" data-go="Today">Back to Home</button></div></div>';
     }
-    root.setAttribute('data-current', id); view.scrollTop = 0;
+    root.setAttribute('data-current', id); view.scrollTop = 0; centre(sw); centre(side.parentNode);
     if (refocus) { var c = sw.querySelector('[aria-current]'); if (c) c.focus(); }
     emit('page', id);
+  }
+  // On narrow screens the tab bar and the switcher slide sideways. Keep the current page in view.
+  function centre(box) {
+    var a = box.querySelector('[aria-current]'); if (!a || box.scrollWidth <= box.clientWidth) return;
+    var b = box.getBoundingClientRect(), r = a.getBoundingClientRect();
+    box.scrollLeft += r.left + r.width / 2 - b.left - b.width / 2;
+  }
+  // On touch screens the site's top bar can cover the preview after a tap, for example when the keyboard has moved the page. Bring it back.
+  function reveal() {
+    if (matchMedia('(pointer:coarse)').matches && root.getBoundingClientRect().top < 70) root.scrollIntoView({ block: 'start' });
   }
   function collapse(c) {
     var b = root.querySelector('[data-collapse]'); root.classList.toggle('collapsed', c);
@@ -122,18 +132,25 @@
   // As in the app, the sidebar becomes icons when the window gets narrower than 900 points. The button still opens it.
   var narrow = false;
   if (window.ResizeObserver) new ResizeObserver(function (en) { var n = en[0].contentRect.width < 900; if (n !== narrow) { narrow = n; collapse(n); } }).observe(root);
+  // On touch screens a swipe scrolls the website until most of the preview is on screen, or it fills most of a short screen. After that it scrolls the preview.
+  if (window.IntersectionObserver) new IntersectionObserver(function (en) {
+    var e = en[en.length - 1], tall = e.rootBounds ? e.rootBounds.height : innerHeight;
+    root.classList.toggle('waiting', e.intersectionRatio < .85 && e.intersectionRect.height < tall * .7);
+  }, { threshold: [0, .1, .2, .3, .4, .5, .55, .6, .65, .7, .75, .8, .85, .9, 1] }).observe(root);
   root.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b || !root.contains(b)) return;
+    var was = current;
     if (b.dataset.section) { var s = sectionNamed(b.dataset.section); go(last[s[0]] || s[2][0][1]); }
     else if (b.dataset.id && sw.contains(b)) go(b.dataset.id);
     else if (b.dataset.go) go(b.dataset.go);
     else if (b.hasAttribute('data-settings')) go('Settings');
     else if (b.hasAttribute('data-collapse')) collapse(!root.classList.contains('collapsed'));
+    if (current !== was) reveal();
   });
   // Links elsewhere on the site can open a page: <a href="#preview" data-open="Study">
   document.addEventListener('click', function (e) { var a = e.target.closest('[data-open]'); if (a) go(a.dataset.open); });
 
-  window.PheraPreview = { go: go, data: data, state: state, addExp: addExp, toast: toast, on: on, emit: emit, day: day, when: when, today: today, esc: esc, icon: icon, root: root, view: view, get page() { return current; } };
+  window.PheraPreview = { go: go, reveal: reveal, data: data, state: state, addExp: addExp, toast: toast, on: on, emit: emit, day: day, when: when, today: today, esc: esc, icon: icon, root: root, view: view, get page() { return current; } };
   // Pages register first (they load after this file), then Home opens.
   document.addEventListener('DOMContentLoaded', function () { emit('change'); go('Today'); });
 })();

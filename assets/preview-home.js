@@ -319,13 +319,14 @@
       '<div class="pv-stage-mid" data-f="mid"></div>' +
       '<section class="card pv-park" aria-label="Parking lot"><p class="k">' + ic('tray-in') + ' Parking lot</p><p class="pv-small">Park a stray thought here and get back to work.</p>' +
       '<input class="field" data-role="park" maxlength="160" placeholder="Park a thought\u2026" aria-label="Park a thought"><div data-f="parked"></div></section></div>' +
-      '<p class="pv-stage-note">In this preview one second counts as one minute. App guard: apps on your Lock In block list are hidden when they come to the front, after they open. Nothing is ever force-quit.</p>' +
+      '<p class="pv-stage-note">In this preview one second counts as one minute.<span> App guard: apps on your Lock In block list are hidden when they come to the front, after they open. Nothing is ever force-quit.</span></p>' +
       '<div class="pv-sheet" data-f="sheet" hidden></div>';
     root.appendChild(stage);
     setCovered(true);
     paintStage();
     stage.setAttribute('tabindex', '-1');
     stage.focus({ preventScroll: true });
+    P.reveal();
   }
   function setCovered(on) {
     // While the session covers the window, the sidebar and pages leave the tab order and the accessibility tree.

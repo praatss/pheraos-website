@@ -51,10 +51,20 @@ html[data-look="dark"] .bar nav a[aria-current="page"]{background:rgba(var(--ink
 .foot nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:99px;color:var(--sub);text-decoration:none}
 .foot nav a:hover{color:var(--ink);background:var(--well)}
 
+/* Phones: the bar stays one row tall, so it never covers much of the text */
 @media (max-width:520px){
-  .bar{padding:4px 6px 4px 12px}
-  .bar nav a{padding:0 9px}
+  :root{--gutter:12px}
+  .bar{background:var(--glass-bar);flex-wrap:nowrap;padding:6px 7px 6px 12px;border-radius:99px;gap:4px}
+  .brand{font-size:0;gap:0;min-width:44px}
+  .bar nav ul{flex-wrap:nowrap}
+  .bar nav a{padding:0 11px;font-size:14.5px}
+  .legal{padding-top:14px;padding-bottom:44px}
+  .sheet{padding:34px 22px 26px}
+  .sheet-head{padding-bottom:34px}
+  .foot .wrap{padding-inline:10px;margin-inline:var(--gutter)}
+  .foot nav{margin-left:-12px}
 }
+@media (max-width:350px){.bar nav a{padding:0 8px;font-size:14px}}
 
 @media print{
   html,body{background:#fff!important;color:#000!important}
