@@ -15,7 +15,7 @@
   var root = document.getElementById('preview-app'); if (!root) return;
   // The same sections, pages and order as the app's sidebar (PerfNative.swift).
   var SECTIONS = [
-    [['Home', 'house', [['Home', 'Today'], ['Daily', 'Daily']]], ['Phera Mode', 'scope', [['Session', 'Phera Mode'], ['Lock In', 'Lock In']]]],
+    [['Home', 'house', [['Home', 'Today']]], ['Phera Mode', 'scope', [['Session', 'Phera Mode'], ['Lock In', 'Lock In']]]],
     [['Planner', 'calendar', [['Week', 'My Week'], ['Goals', 'Goals']]], ['Subjects', 'cap', [['Overview', 'Subjects'], ['Learn hub', 'Learn Hub']]],
      ['Study', 'book', [['Review', 'Study'], ['Learn', 'Learn'], ['Skill Tree', 'Skill Tree'], ['Concept Map', 'Concept Map']]],
      ['Desk', 'ruler', [['Grades', 'Grades'], ['Browser', 'Focus Browser'], ['Research', 'Research'], ['Exam Season', 'Exam Season'], ['Lectures', 'Lecture Companion'], ['Tools', 'Tools']]]],
@@ -25,7 +25,6 @@
   ];
   // What each page not built here is for, in the app.
   var ABOUT = {
-    'Daily': 'Trivia, quick maths, word power and logic, new every morning, with a weekly challenge.',
     'Lock In': 'A plain focus timer with presets, breaks and your own block list.',
     'Goals': 'Goals with milestones and progress you can see.', 'Learn Hub': 'Topics and saved material for each subject.',
     'Learn': 'Quizzes, recall and practice exams from your own material.', 'Skill Tree': 'What you know in each subject, and what to learn next.', 'Concept Map': 'How the ideas in a subject connect.',

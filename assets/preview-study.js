@@ -416,7 +416,7 @@
       '<div class="ps-level-c"><small>LEVEL</small><b>' + lv.n + '</b></div></div>' +
       '<div class="ps-lt"><h4>' + E(lv.title) + '</h4><div class="ps-exp"><b>' + S.exp.toLocaleString('en-AU') + '</b><span>EXP total</span></div>' +
       '<p>' + (lv.span - lv.into) + ' EXP to level ' + (lv.n + 1) + ' · ' + S.expToday + ' EXP today</p>' +
-      '<p class="ps-small">EXP comes from taking part: tasks, habits, focus, reviews, daily challenges and reflections. A break or a missed day never takes any away.</p></div></section>';
+      '<p class="ps-small">EXP comes from taking part: tasks, habits, focus, reviews and reflections. A break or a missed day never takes any away.</p></div></section>';
   }
   function streakHtml() {
     return '<section class="ps-cardbox ps-streak"><h4 class="ps-k">' + sym('flame', 'ps-ic') + 'Daily streak</h4>' +
