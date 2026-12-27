@@ -13,25 +13,26 @@
 (function () {
   'use strict';
   var root = document.getElementById('preview-app'); if (!root) return;
-  // The same sections, pages and order as the app's sidebar (PerfNative.swift).
+  // The same sections, pages and order as the app's sidebar (PerfNative.swift, 3.5.1). Afterglow is left out until the beta has it.
   var SECTIONS = [
-    [['Home', 'house', [['Home', 'Today']]], ['Phera Mode', 'scope', [['Session', 'Phera Mode'], ['Lock In', 'Lock In']]]],
-    [['Planner', 'calendar', [['Week', 'My Week'], ['Goals', 'Goals']]], ['Subjects', 'cap', [['Overview', 'Subjects'], ['Learn hub', 'Learn Hub']]],
-     ['Study', 'book', [['Review', 'Study'], ['Learn', 'Learn'], ['Skill Tree', 'Skill Tree'], ['Concept Map', 'Concept Map']]],
-     ['Desk', 'ruler', [['Grades', 'Grades'], ['Browser', 'Focus Browser'], ['Research', 'Research'], ['Exam Season', 'Exam Season'], ['Lectures', 'Lecture Companion'], ['Tools', 'Tools']]]],
-    [['Friends', 'people', [['Messages', 'Messages'], ['Groups', 'Groups'], ['Friends', 'Friends']]], ['Knowledge', 'note', [['Notes', 'Notes']]],
-     ['Intelligence', 'sparkles', [['Assistant', 'Assistant'], ['Coaches', 'Coaches']]],
-     ['Progress', 'chart', [['Momentum', 'Momentum'], ['Debrief', 'Weekly Debrief'], ['Reflect', 'Reflect'], ['Insights', 'Insights'], ['Me', 'Me']]]]
+    [['Home', 'house', [['Home', 'Today']]], ['Phera Mode', 'scope', [['Phera Mode', 'Phera Mode'], ['Lock In', 'Lock In']]],
+     ['Planner', 'calendar', [['Week', 'My Week'], ['Goals', 'Goals'], ['Exam season', 'Exam Season']]], ['Subjects', 'cap', [['Overview', 'Subjects'], ['Grades', 'Grades']]],
+     ['Study', 'book', [['Review', 'Study'], ['Practice', 'Learn'], ['Concepts', 'Skill Tree']]],
+     ['Desk', 'ruler', [['Notes', 'Notes'], ['Browser', 'Focus Browser'], ['Lectures', 'Lecture Companion'], ['Research', 'Research']]]],
+    [['Assistant', 'sparkles', [['Assistant', 'Assistant']]], ['Progress', 'chart', [['Overview', 'Insights'], ['Debrief', 'Weekly Debrief'], ['Me', 'Me']]],
+     ['Friends', 'people', [['Messages', 'Messages'], ['Groups', 'Groups'], ['Friends', 'Friends']]]]
   ];
+  // Pages the beta doesn't have. The preview says so.
+  var NOT_IN_BETA = ['Exam Season', 'Skill Tree', 'Focus Browser', 'Lecture Companion', 'Research', 'Weekly Debrief', 'Assistant'];
   // What each page not built here is for, in the app.
   var ABOUT = {
     'Lock In': 'A plain focus timer with presets, breaks and your own block list.',
-    'Goals': 'Goals with milestones and progress you can see.', 'Learn Hub': 'Topics and saved material for each subject.',
-    'Learn': 'Quizzes, recall and practice exams from your own material.', 'Skill Tree': 'What you know in each subject, and what to learn next.', 'Concept Map': 'How the ideas in a subject connect.',
-    'Focus Browser': 'A study browser with tabs, bookmarks and find on page.', 'Research': 'Sources, quotes and notes for an assignment.', 'Exam Season': 'A plan for the weeks before your exams.', 'Lecture Companion': 'Timestamped notes alongside a recording.', 'Tools': 'Timers, word count and a scratchpad.',
+    'Goals': 'Goals with milestones and progress you can see.',
+    'Learn': 'Quizzes, recall and practice exams from your own material.', 'Skill Tree': 'What you know in each subject, and what to learn next.',
+    'Focus Browser': 'A study browser with tabs, bookmarks and find on page.', 'Research': 'Sources, quotes and notes for an assignment.', 'Exam Season': 'A plan for the weeks before your exams.', 'Lecture Companion': 'Timestamped notes alongside a recording.',
     'Messages': 'Still in development, and not part of the beta.', 'Groups': 'Still in development, and not part of the beta.', 'Friends': 'Still in development, and not part of the beta.',
-    'Notes': 'Notes with tags and links between them.', 'Assistant': 'Optional AI help from a provider you choose. It\'s off until you set it up.', 'Coaches': 'Optional AI coaches for planning and studying.',
-    'Momentum': 'How your study is trending over time.', 'Weekly Debrief': 'A short look back at the week.', 'Reflect': 'Quick notes on what got in the way.', 'Insights': 'Patterns in when and how you study.',
+    'Notes': 'Notes with tags and links between them.', 'Assistant': 'Optional AI help from a provider you choose. It\'s off until you set it up.',
+    'Weekly Debrief': 'A short look back at the week.', 'Insights': 'Patterns in when and how you study.',
     'Settings': 'Education, focus, integrations, privacy and your data.'
   };
 
@@ -107,8 +108,8 @@
     view.querySelectorAll('[data-page]').forEach(function (p) { p.hidden = p.dataset.page !== id; if (!p.hidden) hit = p; });
     var empty = view.querySelector('.pv-empty'); empty.hidden = !!hit;
     if (!hit) {
-      var label = sec ? (sec[2].length > 1 ? sec[2].filter(function (p) { return p[1] === id; })[0][0] : sec[0]) : 'Settings';
-      empty.innerHTML = '<div class="pv-empty-in">' + icon(sec ? sec[1] : 'gear') + '<h3>' + esc(label) + '</h3><p>' + esc(ABOUT[id] || '') + '</p><p class="soft">This page isn\'t in the website preview.</p><div class="pv-actions">' + (id === 'Settings' ? '<button type="button" class="btn pri" data-go="Me">Change the theme</button>' : '') + '<button type="button" class="btn" data-go="Today">Back to Home</button></div></div>';
+      var label = sec ? sec[2].filter(function (p) { return p[1] === id; })[0][0].replace('Overview', sec[0]) : 'Settings';
+      empty.innerHTML = '<div class="pv-empty-in">' + icon(sec ? sec[1] : 'gear') + '<h3>' + esc(label) + '</h3><p>' + esc(ABOUT[id] || '') + '</p><p class="soft">This page isn\'t in the website preview' + (NOT_IN_BETA.indexOf(id) < 0 ? '' : ' or the beta') + '.</p><div class="pv-actions">' + (id === 'Settings' ? '<button type="button" class="btn pri" data-go="Me">Change the theme</button>' : '') + '<button type="button" class="btn" data-go="Today">Back to Home</button></div></div>';
     }
     root.setAttribute('data-current', id); view.scrollTop = 0; centre(sw); centre(side.parentNode);
     if (refocus) { var c = sw.querySelector('[aria-current]'); if (c) c.focus(); }
