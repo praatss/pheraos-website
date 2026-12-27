@@ -39,7 +39,7 @@
       '<div class="fm-body"><h2 id="' + id + '-title" tabindex="-1" autofocus>' + f.title + '</h2><p class="fm-intro">' + f.intro + '</p>' +
       '<form>' + f.fields.replace(/\{id\}/g, id) +
       '<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>' +
-      '<p class="fm-small fm-wide">Under 18? Check with a parent or carer first. We only use your answers to reply and to choose testers. <a href="privacy.html#contact">How we handle them</a></p>' +
+      '<p class="fm-small fm-wide">Under 18? Check with a parent or carer first. We only use your answers to reply and to choose testers. <a href="/privacy.html#contact">How we handle them</a></p>' +
       '<p class="fm-error fm-wide" role="alert" hidden></p>' +
       '<button type="submit" class="btn pri lg fm-send">' + f.send + '</button></form></div>' +
       '<div class="fm-done" hidden><h2 tabindex="-1">' + f.done + '</h2><p></p><button type="button" class="btn pri lg">Close</button></div>';
@@ -88,6 +88,8 @@
         body.hidden = true; done.hidden = false; done.querySelector('h2').focus();
       })
       .catch(function (e) {
+        // Stopped by our own timer: it may have arrived, so don't claim it failed.
+        if (e.name === 'AbortError') return fail('This is taking too long, so we can’t tell if it was sent. Your answers are still here. Please try again.');
         fail(e.message === '429' ? 'Too many messages were sent just now. Please wait a minute and try again.' : 'That didn’t send. Check your connection and try again. Your answers are still here.');
       })
       .then(function () { clearTimeout(timer); });

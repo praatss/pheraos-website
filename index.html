@@ -2,6 +2,7 @@
 <html lang="en-AU" data-look="dark">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; form-action 'self'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PheraOS: the student operating environment</title>
 <meta name="description" content="PheraOS is a calm, local-first study environment for Mac: plan your week, lock in with Phera Mode and review what you've learned. Currently in private beta.">
@@ -20,10 +21,9 @@
 <meta property="og:image:alt" content="PheraOS, a study app for Mac, with the words: Study, without the noise.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-<script>
-  document.documentElement.classList.add('js');
-  // If the page scripts have not started after a moment, show everything rather than hold it back.
-  setTimeout(function () { if (!document.documentElement.classList.contains('ready')) document.documentElement.classList.add('shown'); }, 2500);
+<link rel="apple-touch-icon" href="assets/touch-icon.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"PheraOS","url":"https://pheraos.app/","image":"https://pheraos.app/assets/share.jpg","applicationCategory":"EducationalApplication","operatingSystem":"macOS","creativeWorkStatus":"Private beta","description":"A study app for Mac that plans your week and helps you stay on one task."}
 </script>
 <link rel="stylesheet" href="assets/base.css">
 <link rel="stylesheet" href="assets/preview.css">
@@ -81,7 +81,7 @@
 
   <div class="pv-main">
     <div class="pv-switch switch" role="group" aria-label="Pages in this section" hidden></div>
-    <div class="pv-view" tabindex="0" aria-label="Preview page">
+    <div class="pv-view" role="region" tabindex="0" aria-label="Preview page">
       <section data-page="Today" class="pv-page" aria-label="Today"></section>
       <section data-page="Phera Mode" class="pv-page" aria-label="Phera Mode"></section>
       <section data-page="My Week" class="pv-page" aria-label="My Week"></section>
@@ -233,6 +233,7 @@
   </svg>
 </div>
       </div>
+      <noscript><p class="stage-note">The preview and the contact forms need JavaScript. Turn it on in your browser to use them.</p></noscript>
       <p class="stage-note">Pick a colour, then have a look around. It's a simplified preview with sample data.</p>
     </div>
   </section>

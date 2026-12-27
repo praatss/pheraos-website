@@ -7,6 +7,12 @@
    document event 'pheratheme'     fired after every change */
 (function () {
   'use strict';
+  // The page may only hide things for its entrance once scripts work. If site.js hasn't started after a moment, show everything.
+  // This lives here, not in the page, because the pages' security policy refuses scripts written inside them.
+  var html = document.documentElement;
+  html.classList.add('js');
+  setTimeout(function () { if (!html.classList.contains('ready')) html.classList.add('shown'); }, 2500);
+
   var P = [
   ["aurora","Aurora Sapphire","0A1740 1B2F8F 4A2C9C 0E3A7A 1E8FC0 5D6FE0 0B1C4E 3D2A8A 1A6FA8","C9D8FF 9CC4F2 C7B8F5 E3ECFF 8FD3EC AFB8F4 D8E2FF BCAEF0 A6E0F0","7FD8FF","2457D6"],
   ["arctic","Arctic Prism","0B1F26 0F5A66 2B4A5E 102A33 1FA3A8 5F8AA6 0D1A20 2D6F80 6E8C99","DDF3F7 A8E2E6 D9E6EE F2FAFC 8ED6D8 C3D9E6 E6F2F5 B4DDE3 D0E0E8","6FF0E6","0F7C86"],
